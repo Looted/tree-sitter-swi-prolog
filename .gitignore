@@ -58,3 +58,4 @@ kibi-report/
 /coverage/
 .stryker-tmp/
 /reports/
+.kb/quarantine/

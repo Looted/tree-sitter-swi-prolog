@@ -17,17 +17,17 @@ id: TEST-lexical-dot-in-term
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-897c6c9487ad3ecaf52e231e
+    receipt_id: PR-8c6f4d781f98565a3f18c40e
     test_id: TEST-lexical-dot-in-term
     scope: end_to_end
     outcome: passed
-    code_snapshot: 957086f23a4d6f0a72702eb99ed059d538cdc3d4b4b3d9573dd134624cc9c0ce
-    environment_hash: 0fe4faff3abd9383846f773ccd03a2e551c0e1792023b3084ed58b8687bccfaa
-    started_at: '2026-11-16T18:05:28.479Z'
-    finished_at: '2026-11-16T18:05:35.976Z'
-    artifact_digest: 475c25a994b7c60e6e0ba923466739ae8732fd832f90cc39b83385bd6218c0cd
+    code_snapshot: bd16ec4f789b87053c7e20258262581f409108a1d4130754ce0021e2a67e1b86
+    environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
+    started_at: '2026-12-25T00:52:09.145Z'
+    finished_at: '2026-12-25T00:52:20.123Z'
+    artifact_digest: 9ae7292fedee5b4d64380fa43c1f7f9a24ce0d160b681278260f177f8c59a2ed
     contract_hash: 31e8997fdd62a36799a01f0dcd283a68a70f2012c5eea7187ba81c95fb24b1c3
-    binding_hash: 7d62c3f6b450fe047226d785b1ad6e2b25a7de9765fd23e80df3b90f77e1734d
+    binding_hash: 4dd22c4087b584d5a7e4a0dcb7fc3de87cb26def34d36bf262d804d7b146ba6c
     fingerprint: fe2af42807660d566b6d817d46df781f4b5833ee0114856ed790006bade1a5ea
     fingerprint_components:
       contract: 31e8997fdd62a36799a01f0dcd283a68a70f2012c5eea7187ba81c95fb24b1c3

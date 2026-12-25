@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   exhaustiveCertificate, failedCalls, failedMembers, ruleCertificate, writeCodeCertificate,
-} from 'kibi-cli/proof-certificates';
+} from '@getkibi/cli/proof-certificates';
 import { NAMED_NODE_TYPES, NODE_TYPES, TOP_LEVEL_TERM_TYPES } from '../../grammar/node-types.js';
 import { UNKNOWN_INFIX_KINDS } from '../../grammar/operators.js';
 import {

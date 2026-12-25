@@ -13,7 +13,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   failedCalls, readProjectSource, ruleCertificate, sourceCertificate, writeCodeCertificate,
-} from 'kibi-cli/proof-certificates';
+} from '@getkibi/cli/proof-certificates';
 import { Language, Parser } from 'web-tree-sitter';
 import { loadsInWebTreeSitter } from './harness.js';
 

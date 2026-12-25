@@ -4,7 +4,7 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { failedCalls, ruleCertificate, writeCodeCertificate } from 'kibi-cli/proof-certificates';
+import { failedCalls, ruleCertificate, writeCodeCertificate } from '@getkibi/cli/proof-certificates';
 import { CLAUSE_END_FOLLOWERS, LAYOUT_CODE_POINTS } from '../../grammar/lexical.js';
 import { endsClauseBefore, parse } from './harness.js';
 

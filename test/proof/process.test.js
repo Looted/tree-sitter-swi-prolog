@@ -4,7 +4,7 @@
 // after the Kibi test entity it proves.
 
 import { test } from 'node:test';
-import { sourceCertificate, writeCodeCertificate } from 'kibi-cli/proof-certificates';
+import { sourceCertificate, writeCodeCertificate } from '@getkibi/cli/proof-certificates';
 
 test('TEST-process-changeset: CI fails a pull request without a changeset', () => {
   // Kibi reads the `run` of each step of the `changeset` job in ci.yml.
