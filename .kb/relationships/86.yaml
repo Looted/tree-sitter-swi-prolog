@@ -1,0 +1,15 @@
+relationships:
+  - id: rel-f3063f805d14
+    type: implements
+    from: SYM-queries-tag-kinds-reader
+    to: REQ-AUTO-B3E92EA9ED11C179
+    created_at: "2026-12-25T01:19:51.786Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: covered_by
+    from: SYM-queries-tag-kinds-reader
+    to: TEST-queries-tags
+    created_at: 2026-12-25T01:19:51.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af3652ae313a

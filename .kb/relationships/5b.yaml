@@ -6,3 +6,17 @@ relationships:
     created_at: "2026-11-02T15:40:11.402Z"
     created_by: kibi/upsert
     source: mcp://kibi/upsert
+  - type: implements
+    from: SYM-grammar-layout-code-points
+    to: REQ-AUTO-86BD3B0BF0F0C58F
+    created_at: 2026-12-25T01:19:43.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80fd1faf663c
+  - type: covered_by
+    from: SYM-grammar-layout-code-points
+    to: TEST-lexical-clause-terminator
+    created_at: 2026-12-25T01:19:43.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60d1fa00386d

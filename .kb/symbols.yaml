@@ -647,3 +647,91 @@ symbols:
         target: REQ-AUTO-6E8A94EB729DF61C
       - type: implements
         target: REQ-AUTO-86BD3B0BF0F0C58F
+  - id: SYM-grammar-layout-code-points
+    title: LAYOUT_CODE_POINTS
+    sourceFile: grammar/lexical.js
+    status: active
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T01:19:43.870Z
+    relationships:
+      - type: covered_by
+        target: TEST-lexical-clause-terminator
+      - type: implements
+        target: REQ-AUTO-86BD3B0BF0F0C58F
+  - id: SYM-grammar-layout
+    title: LAYOUT
+    sourceFile: grammar/lexical.js
+    symbol_role: config
+    status: active
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T01:19:45.138Z
+  - id: SYM-grammar-node-types
+    title: NODE_TYPES
+    sourceFile: grammar/node-types.js
+    symbol_role: config
+    status: active
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T01:19:46.700Z
+  - id: SYM-grammar-unknown-infix-priority
+    title: UNKNOWN_INFIX_PRIORITY
+    sourceFile: grammar/operators.js
+    status: active
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T01:19:48.529Z
+    relationships:
+      - type: covered_by
+        target: TEST-syntax-unknown-infix
+      - type: implements
+        target: REQ-AUTO-3F73C36BFAA4E7AD
+  - id: SYM-grammar-unknown-infix-rules
+    title: UNKNOWN_INFIX_RULES
+    sourceFile: grammar/operators.js
+    status: active
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T01:19:50.112Z
+    relationships:
+      - type: covered_by
+        target: TEST-syntax-unknown-infix
+      - type: implements
+        target: REQ-AUTO-3F73C36BFAA4E7AD
+  - id: SYM-queries-tag-kinds-reader
+    title: tagKinds
+    sourceFile: queries/tags.js
+    status: active
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T01:19:51.673Z
+    relationships:
+      - type: covered_by
+        target: TEST-queries-tags
+      - type: implements
+        target: REQ-AUTO-B3E92EA9ED11C179
+  - id: SYM-proof-examples
+    title: EXAMPLES
+    sourceFile: test/proof/harness.js
+    symbol_role: config
+    status: active
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T01:19:52.927Z
+  - id: SYM-proof-unknown-infix-samples
+    title: UNKNOWN_INFIX_SAMPLES
+    sourceFile: test/proof/harness.js
+    symbol_role: config
+    status: active
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T01:19:54.476Z
+  - id: SYM-proof-unknown-operator-samples
+    title: UNKNOWN_OPERATOR_SAMPLES
+    sourceFile: test/proof/harness.js
+    symbol_role: config
+    status: active
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T01:19:56.025Z
