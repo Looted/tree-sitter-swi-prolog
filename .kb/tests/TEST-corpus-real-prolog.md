@@ -17,15 +17,15 @@ id: TEST-corpus-real-prolog
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-efd5cbfb6199b0613fe489d8
+    receipt_id: PR-3637f02ad9943ede951d8180
     test_id: TEST-corpus-real-prolog
     scope: end_to_end
     outcome: passed
-    code_snapshot: bd16ec4f789b87053c7e20258262581f409108a1d4130754ce0021e2a67e1b86
+    code_snapshot: 6fb4e432d6bfdfe8d4568c34987a8a51bd3028f6821caa4c3714eab1ec2b7f29
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-25T00:52:09.145Z'
-    finished_at: '2026-12-25T00:52:20.123Z'
-    artifact_digest: 9ae7292fedee5b4d64380fa43c1f7f9a24ce0d160b681278260f177f8c59a2ed
+    started_at: '2026-12-25T01:20:52.669Z'
+    finished_at: '2026-12-25T01:21:03.563Z'
+    artifact_digest: 3264845fe54d80d468ca6ca36f71aafb51fd5cac4bd778648374d516578bd297
     contract_hash: 662295058add4c7d165413df194ca90d2ab73786888707ede78598dfc99706e6
     binding_hash: 5c69c97c9c86ca6b7fab4dbac308aa85d6c0676192f4cd18e532fb18d23ae1c6
     fingerprint: 5c68291f608560e286f09a50c79cacf095401f32e3c14ac8008b93e2c2b3ba7b
