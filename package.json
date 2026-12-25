@@ -37,12 +37,15 @@
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.1",
+    "@getkibi/cli": "^2.48.0",
+    "@getkibi/core": "^0.37.1",
+    "@getkibi/lang-bash": "^1.1.0",
+    "@getkibi/lang-c": "^1.1.0",
+    "@getkibi/mcp": "^3.32.0",
+    "@getkibi/plugin-treesitter": "^6.0.1",
     "@stryker-mutator/core": "^10.1.1",
     "c8": "^12.0.0",
-    "kibi-cli": "^2.44.0",
-    "kibi-core": "^0.33.0",
-    "kibi-mcp": "^3.28.0",
-    "kibi-plugin-treesitter": "^3.2.0",
+    "kibi-mcp": "^3.32.0",
     "prebuildify": "^6.0.1",
     "tree-sitter": "^0.25.0",
     "tree-sitter-cli": "^0.26.7",
@@ -71,7 +74,7 @@
   "kibi": {
     "plugins": [
       {
-        "package": "kibi-plugin-treesitter",
+        "package": "@getkibi/plugin-treesitter",
         "capabilities": {
           "kibi.reference-extractor.v1": {
             "mode": "augment"
@@ -83,10 +86,10 @@
       }
     ],
     "declinedLanguagePacks": [
-      "kibi-lang-go",
-      "kibi-lang-rust",
-      "kibi-lang-python",
-      "kibi-lang-cpp"
+      "@getkibi/lang-go",
+      "@getkibi/lang-rust",
+      "@getkibi/lang-python",
+      "@getkibi/lang-cpp"
     ],
     "generatedPaths": [
       "!package.json"
@@ -96,6 +99,7 @@
       "prepareHooks": false,
       "agentInstructions": true,
       "ciGate": false
-    }
+    },
+    "level": "test"
   }
 }

@@ -12,11 +12,21 @@ This repository is the SWI-Prolog grammar for tree-sitter. Its requirements live
 <!-- BEGIN kibi-managed: written by `kibi init`; edit outside these markers -->
 ## Kibi
 
-This repository records its requirements, decisions, tests and code ownership in a Kibi knowledge base (`.kb/`).
+This repository records its requirements, decisions, tests and code ownership in a Kibi knowledge base (`.kb/`). Without the MCP tools, each `kb_*` call has a project-local CLI route that takes the same JSON object (`printf '%s\n' '{"query":"..."}' | npx --no-install kibi search --input -`, or your package manager's runner).
 
-- Before changing behavior, ask it: `kb_search` with the question, and `kb_query` with `sourceFile` for a file you edit. Without the MCP tools, use the project-local CLI (`npx --no-install kibi search "<question>"`, or your package manager's runner).
-- A request that conflicts with a recorded requirement or decision is a question for the person, not a task.
-- Record new or changed behavior with `kb_upsert` and finish with `kb_check`. Do not edit `.kb/` files by hand.
-- Commits must pass `kibi check --staged`, which the pre-commit hook runs. A fresh clone has no git hooks until the project's dependencies are installed or `kibi hooks install` runs.
+- Before changing behaviour, kb_search for the recorded intent and kb_query the requirement that governs it.
+- Record a rule the person states with kb_record in the same turn, with their reason; it needs no permission.
+- Before your final message, run the tests linked to the code you changed, then kb_check with changed: true.
+- A request that makes a recorded rule false or defeats its why is a question, not a task: name every rule and ask. Work its why allows past what was said or tested is a task: fix the record.
+- kb_record restsOn: what must stay true for their rule, in their words ("prices are all in euros").
+- Read answer.governing[] whole, never sliced; if truncated and no rule covers your terms, search again.
+- Hook rows are the code's rules, not the task's: a rule governs only if it covers the request.
+- Ask the person only for a decision: a request that would make a recorded rule false or defeat its why, a choice between behaviours, or a rule you recorded in words that say more or less than theirs. Do the steps a Kibi result lists (`nextActions`, `kb_check` findings about your change) without asking, then report them.
+- Before editing code that implements a firm requirement (a rule the person set), ask the person unless the edit keeps that rule. After the edit, record your verdict for each edited symbol with `kb_review_firm_edit` (without MCP: `kibi review-firm-edit --input -`), "keeps" or "changes"; the commit is blocked until each has a current keeps receipt.
+- Do not edit `.kb/` files by hand.
+- Input: `kb_record {statement, why, saidBy: user|maintainer|agent, code: [{file, symbol}], restsOn?: [string], supersedes?: [string], dropsReason?, quote?, test?: TEST-id}`
+- Input: `kb_upsert a requirement {type: "req", id, properties: {title, status}, document: {body}, why, implementedBy: [{sourceFile, symbol}]}`
+- Input: `kb_upsert {type, id, properties, relationships: [{from, to, type: depends_on|specified_by|verified_by|validates|implements|covered_by|executable_for|constrained_by|constrains|requires_property|requires_predicate|requires_rule|guards|publishes|consumes|supersedes|restates|assumes|exempts|relates_to}]}`
+- When you commit, stage the `.kb` files with the code; commits must pass `kibi check --staged`, which the pre-commit hook runs. A fresh clone has no git hooks until the project's dependencies are installed or `kibi hooks install` runs.
 - Workflow guidance: the `kibi-usage` skill (`kb_skills` with `action: "load"`, or `kibi skills load kibi-usage`).
 <!-- END kibi-managed -->

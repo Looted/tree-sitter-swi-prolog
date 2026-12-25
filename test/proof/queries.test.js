@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import Parser from 'tree-sitter';
 import {
   exhaustiveCertificate, failedMembers, writeCodeCertificate,
-} from 'kibi-cli/proof-certificates';
+} from '@getkibi/cli/proof-certificates';
 import { TOKEN_TYPES, TOP_LEVEL_TERM_TYPES } from '../../grammar/node-types.js';
 import { TAG_KINDS } from '../../queries/tags.js';
 import { language, parse } from './harness.js';

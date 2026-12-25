@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   failedCalls, ruleCertificate, writeCodeCertificate,
-} from 'kibi-cli/proof-certificates';
+} from '@getkibi/cli/proof-certificates';
 import { OPERATOR_NAMES } from '../../grammar/operators.js';
 import { parsesAsOperator } from './harness.js';
 
