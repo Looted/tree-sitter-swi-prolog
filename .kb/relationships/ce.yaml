@@ -34,3 +34,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fcb2b93ccab4
+  - type: implements
+    from: SYM-grammar-unknown-infix-rules
+    to: REQ-AUTO-3F73C36BFAA4E7AD
+    created_at: 2026-12-25T01:19:50.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bfb07531507
+  - type: covered_by
+    from: SYM-grammar-unknown-infix-rules
+    to: TEST-syntax-unknown-infix
+    created_at: 2026-12-25T01:19:50.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d69d9dbf01f
