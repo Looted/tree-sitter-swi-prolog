@@ -2,6 +2,7 @@
 // Kibi calls each predicate on every member of its domain and records what
 // the parser decides, so each one parses a real sample and inspects the tree.
 
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import nodeGypBuild from 'node-gyp-build';
@@ -103,6 +104,50 @@ export function parsesExamples(type) {
   });
 }
 
+// The README's syntax forms, each with samples. Each sample is
+// [source, text, type]: `source` is a whole program, and it must contain one
+// node of type `type` whose text is exactly `text`.
+const valueAs = (text, type) => [`x :- X = ${text}.`, text, type];
+const leadingAs = (text, type) => [`${text}\nx.`, text, type];
+
+export const SYNTAX_FORMS = {
+  // Literals.
+  string: [valueAs('"a string"', 'string')],
+  back_quoted_string: [valueAs('`back quoted`', 'back_quoted_string')],
+  char_code: [valueAs("0'c", 'char_code')],
+  radix_integer: [valueAs("16'FF", 'integer')],
+  digit_groups: [valueAs('1 000 000', 'integer')],
+  rational: [valueAs('1r3', 'rational')],
+  special_float: [valueAs('1.0Inf', 'float')],
+  // Lexical syntax.
+  unicode_atom: [valueAs('größe', 'atom')],
+  unicode_variable: [valueAs('Ünïcode', 'variable')],
+  multi_line_quoted_atom: [valueAs("'multi\nline'", 'atom')],
+  multi_line_string: [valueAs('"multi\nline"', 'string')],
+  line_comment: [leadingAs('% a line comment', 'comment')],
+  block_comment: [leadingAs('/* a block\n   comment */', 'comment')],
+  shebang: [leadingAs('#!/usr/bin/env swipl', 'shebang')],
+  // library(wasm): `#Value` and `Expr[Index]`.
+  wasm_value: [valueAs('#Value', 'prefix_operation')],
+  index_term: [valueAs('Expr[Index]', 'index_term')],
+};
+
+/** The names of the syntax forms. */
+export const SYNTAX_FORM_NAMES = Object.keys(SYNTAX_FORMS);
+
+/**
+ * Whether every sample of syntax form `form` parses without errors to one
+ * node of its type spanning exactly the sample. False for an unknown form.
+ */
+export function parsesAsOneNode(form) {
+  const samples = SYNTAX_FORMS[form] ?? [];
+  return samples.length > 0 && samples.every(([source, text, type]) => {
+    const tree = parse(source);
+    if (tree.rootNode.hasError) return false;
+    return [...descendants(tree.rootNode)].some(n => n.type === type && n.text === text);
+  });
+}
+
 /**
  * Whether every example of number type `type`, written with a leading `-`,
  * parses as the prefix operator `-` applied to that number. False for a
@@ -163,22 +208,72 @@ export const UNKNOWN_OPERATOR_SAMPLES = {
 /** The operator positions the parser cannot read without a declaration. */
 export const UNKNOWN_OPERATOR_POSITIONS = Object.keys(UNKNOWN_OPERATOR_SAMPLES);
 
+// The program each sample is parsed in: the sample between two clean
+// clauses. Returns its three top-level terms, or null if it has another number.
+function betweenCleanClauses(sample) {
+  const terms = parse(`a :- b.\n${sample}\nr :- s.\n`).rootNode.namedChildren;
+  return terms.length === 3 ? terms : null;
+}
+
 /**
  * Whether every sample clause with an unknown operator in `position`
- * (prefix or postfix), placed between two clean clauses, gives an ERROR
- * inside its own clause only: the program still has three top-level
- * clauses, the middle one spans exactly the sample and has the error, and
- * the clauses before and after it parse cleanly.
+ * (prefix or postfix), placed between two clean clauses, has an ERROR inside
+ * the clause that uses it and in no other clause.
  */
-export function recoversFromUnknownOperator(position) {
+export function errorStaysInClause(position) {
   const samples = UNKNOWN_OPERATOR_SAMPLES[position] ?? [];
   return samples.length > 0 && samples.every((sample) => {
-    const tree = parse(`a :- b.\n${sample}\nr :- s.\n`);
-    const [before, clause, after, ...rest] = tree.rootNode.namedChildren;
-    return rest.length === 0
-      && before?.type === 'clause' && !before.hasError && before.text === 'a :- b.'
-      && clause?.type === 'clause' && clause.hasError && clause.text === sample
-      && after?.type === 'clause' && !after.hasError && after.text === 'r :- s.';
+    const terms = betweenCleanClauses(sample);
+    if (!terms) return false;
+    const [before, clause, after] = terms;
+    return clause.hasError && !before.hasError && !after.hasError;
+  });
+}
+
+/**
+ * Whether parsing recovers after the ERROR of every sample clause with an
+ * unknown operator in `position`: that clause still ends at its own `.` (it
+ * spans exactly the sample) and the next clause parses without errors.
+ */
+export function recoversAtNextClause(position) {
+  const samples = UNKNOWN_OPERATOR_SAMPLES[position] ?? [];
+  return samples.length > 0 && samples.every((sample) => {
+    const [, clause, after] = betweenCleanClauses(sample) ?? [];
+    return clause?.type === 'clause' && clause.text === sample
+      && after.type === 'clause' && !after.hasError && after.text === 'r :- s.';
+  });
+}
+
+// The kinds of clause: a fact (a head alone) and a rule (head, neck, body),
+// with a sample of a rule for each neck.
+export const CLAUSE_SAMPLES = {
+  fact: [['fact(a).', null]],
+  rule: [['max(X, Y, X) :- X >= Y, !.', ':-'], ['greeting --> [hello].', '-->'], ['p(X), X > 0 => q.', '=>']],
+};
+
+/** The kinds of clause. */
+export const CLAUSE_KINDS = Object.keys(CLAUSE_SAMPLES);
+
+// The first top-level term of `sample`, if the sample parses cleanly to a
+// clause.
+function cleanClause(sample) {
+  const tree = parse(sample);
+  const [clause] = tree.rootNode.namedChildren;
+  return !tree.rootNode.hasError && clause?.type === 'clause' ? clause : null;
+}
+
+/**
+ * Whether every sample clause of `kind` has a `head` field, and has `neck`
+ * (the neck it was written with) and `body` fields when it is a rule and
+ * neither when it is a fact.
+ */
+export function hasClauseFields(kind) {
+  const samples = CLAUSE_SAMPLES[kind] ?? [];
+  return samples.length > 0 && samples.every(([sample, neck]) => {
+    const clause = cleanClause(sample);
+    return clause !== null && clause.childForFieldName('head') !== null
+      && (clause.childForFieldName('neck')?.text ?? null) === neck
+      && (clause.childForFieldName('body') !== null) === (neck !== null);
   });
 }
 
@@ -219,4 +314,44 @@ export function endsClauseBefore(follower) {
     return first?.type === 'clause' && end?.type === 'end'
       && end.startIndex === clause.length && end.endIndex === clause.length + 1;
   });
+}
+
+// A module with each case the README names for queries/tags.scm: a plain
+// clause, a module-qualified head, a single-sided-unification head with a
+// guard, a fact, a module declaration and calls.
+export const TAG_SOURCE = [
+  ':- module(shapes, [area/2]).',
+  '% Area of a shape.',
+  'area(square(S), A) :- A is S * S.',
+  'shapes:perimeter(square(S), P) :- P is 4 * S.',
+  'grow(X, Y), X > 0 => Y = "bigger".',
+  'unit.',
+].join('\n');
+
+// The names tags.scm must tag in TAG_SOURCE, by tag kind.
+export const TAG_EXPECTATIONS = {
+  'definition.function': ['area', 'perimeter', 'grow', 'unit'],
+  'definition.module': ['shapes'],
+  'reference.call': ['square'],
+};
+
+/** The tags queries/tags.scm gives TAG_SOURCE, each as `kind name`. */
+export function tagsOf(source = TAG_SOURCE) {
+  const query = new Parser.Query(language,
+    readFileSync(path.join(root, 'queries/tags.scm'), 'utf8'));
+  return query.matches(parse(source).rootNode).map((m) => {
+    const kind = m.captures.find(c => c.name.startsWith('definition.') || c.name.startsWith('reference.'));
+    const name = m.captures.find(c => c.name === 'name');
+    return `${kind.name} ${name.node.text}`;
+  });
+}
+
+/**
+ * Whether queries/tags.scm tags every name TAG_EXPECTATIONS lists for tag
+ * kind `kind` in TAG_SOURCE. False for a kind with no expectations.
+ */
+export function tagsExpectedNames(kind) {
+  const expected = TAG_EXPECTATIONS[kind] ?? [];
+  const tags = tagsOf();
+  return expected.length > 0 && expected.every(name => tags.includes(`${kind} ${name}`));
 }

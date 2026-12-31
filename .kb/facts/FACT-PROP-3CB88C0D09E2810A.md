@@ -1,5 +1,5 @@
 ---
-title: Loads In Web Tree Sitter includes tree-sitter-swi_prolog.wasm
+title: 'WebAssembly build loads in web-tree-sitter: tree-sitter-swi_prolog.wasm'
 status: active
 text_ref: mcp://kibi/model-requirement
 tags:
@@ -10,9 +10,9 @@ tags:
   - lane:strict
   - fact:property_value
 fact_kind: property_value
-subject_key: bindings.parser
+subject_key: build.wasm
 property_key: loads_in_web_tree_sitter
-canonical_key: mcp-kibi-model-requirement:bindings.parser:loads_in_web_tree_sitter:includes:tree-sitter-swi_prolog.wasm
+canonical_key: mcp-kibi-model-requirement:build.wasm:loads_in_web_tree_sitter:includes:tree-sitter-swi_prolog.wasm
 operator: includes
 value_type: set
 value_set:

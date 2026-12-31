@@ -1,13 +1,14 @@
 ---
 title: The parser must support strings, back-quoted strings, 0'c character codes, radix integers, digit groups, rationals and special floats.
-status: open
+status: closed
 text_ref: readme:README.md#L12
 tags:
-  - strict-modeling
-  - confidence:0.90
   - confidence-band:high
-  - provenance:readme-readme-md-l12
+  - confidence:0.90
+  - historical-status:superseded
   - lane:strict
+  - provenance:readme-readme-md-l12
+  - strict-modeling
 semantic_text: The parser must support strings, back-quoted strings, 0'c character codes, radix integers, digit groups, rationals and special floats.
 logic_claims:
   - CLAIM-AAE71208779D2969

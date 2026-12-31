@@ -12,17 +12,20 @@ proof_contract:
       target: default
   kind: rule
   predicate_source:
-    parses_examples:
-      symbol_id: SYM-proof-parses-examples
-      export: parsesExamples
+    parses_as_one_node:
+      symbol_id: SYM-proof-parses-as-one-node
+      export: parsesAsOneNode
       harness_for:
         - SYM-grammar-rules
   domains:
-    node_type:
-      symbol_id: SYM-grammar-named-node-types
-      export: NAMED_NODE_TYPES
+    syntax_form:
+      symbol_id: SYM-proof-syntax-form-names
+      export: SYNTAX_FORM_NAMES
   proves:
-    - CLAIM-3A543BE7F509CFD2
+    - CLAIM-059852D8466742B7
+    - CLAIM-F0ABE2285C580D61
+    - CLAIM-8D148BF16745B66F
+    - CLAIM-BC0FC4A1CC4A1354
 origin:
   kind: agent
   recorded_at: '2026-10-30T23:32:02.320Z'
@@ -30,20 +33,20 @@ id: TEST-syntax-lexical
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-e8be549945f7fc73a170c228
+    receipt_id: PR-441a8503c134b0ebcc534256
     test_id: TEST-syntax-lexical
     scope: end_to_end
     outcome: passed
-    code_snapshot: cda56f4baebac1fe4c7a7013505789529b76a88025b2529af9c8ce8d8d505d5c
+    code_snapshot: 89e3c1bf1b8f96213ed550dcad360a990c90f5dc7794cf5345519e9d2d61cc5b
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:31:12.430Z'
-    finished_at: '2026-12-31T19:31:19.379Z'
-    artifact_digest: 9a256b46488b1fa9785a761085696bdaf66667bd4fd56de1bbc1262f670ef10d
-    contract_hash: 9524877c6d242587ed94bc3e79081027748ed49a7af2b63306d8f15dbab62c41
-    binding_hash: 7056d91f0cbac9df30c7e249671d3a26ef9e5d787e715d6585e3622fc807ef32
-    fingerprint: 2509adfb9de0395a4fa9d4b70afc3c3c7d4dd839703e6b06b8bb8c9b0cefdcad
+    started_at: '2026-12-31T20:54:59.088Z'
+    finished_at: '2026-12-31T20:54:59.616Z'
+    artifact_digest: 67fc174c7434baf1136b91d9ddd61e6e276e5c93a1151bba8c79e89a4c038ac8
+    contract_hash: ebedf7c2a7b189f32cd4fe084089ee7493c5addce449156aa9da353de214935e
+    binding_hash: eea96b9ae3f389397754bcf5016ac3940e13539d45dba67475fd3ea134995f33
+    fingerprint: 8b6ca25602f0b52f3fb966ec084fe995ae49e656209dd0421994fe23563626ae
     fingerprint_components:
-      contract: 9524877c6d242587ed94bc3e79081027748ed49a7af2b63306d8f15dbab62c41
+      contract: ebedf7c2a7b189f32cd4fe084089ee7493c5addce449156aa9da353de214935e
       integration: af87672080273366855cb4df145063c269d9f3126f8fdd25ceb7fb1373fea76d
       command: 299e4663ffa1f966e4081e6a5aed2b64cbe3a0e010b03f09d04d5616344a1346
       bindings: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -73,90 +76,34 @@ proof_receipts:
       kind: rule
       test_id: TEST-syntax-lexical
       domains:
-        node_type:
-          symbol_id: SYM-grammar-named-node-types
+        syntax_form:
+          symbol_id: SYM-proof-syntax-form-names
           members:
-            - arguments
-            - atom
-            - binary_operation
-            - clause
-            - compound_term
-            - curly_term
-            - dict
-            - dict_call
-            - dict_pair
-            - directive
-            - index_term
-            - list
-            - parenthesized_term
-            - prefix_operation
-            - query
-            - source_file
+            - string
             - back_quoted_string
             - char_code
-            - comment
-            - end
-            - float
-            - integer
-            - operator
+            - radix_integer
+            - digit_groups
             - rational
+            - special_float
+            - unicode_atom
+            - unicode_variable
+            - multi_line_quoted_atom
+            - multi_line_string
+            - line_comment
+            - block_comment
             - shebang
-            - string
-            - variable
+            - wasm_value
+            - index_term
       predicates:
-        parses_examples:
-          symbol_id: SYM-proof-parses-examples
+        parses_as_one_node:
+          symbol_id: SYM-proof-parses-as-one-node
           arg_types:
-            - node_type
+            - syntax_form
           rows:
             - args:
-                - arguments
-              value: false
-            - args:
-                - atom
+                - string
               value: true
-            - args:
-                - binary_operation
-              value: false
-            - args:
-                - clause
-              value: false
-            - args:
-                - compound_term
-              value: false
-            - args:
-                - curly_term
-              value: false
-            - args:
-                - dict
-              value: true
-            - args:
-                - dict_call
-              value: true
-            - args:
-                - dict_pair
-              value: false
-            - args:
-                - directive
-              value: false
-            - args:
-                - index_term
-              value: false
-            - args:
-                - list
-              value: false
-            - args:
-                - parenthesized_term
-              value: false
-            - args:
-                - prefix_operation
-              value: false
-            - args:
-                - query
-              value: false
-            - args:
-                - source_file
-              value: false
             - args:
                 - back_quoted_string
               value: true
@@ -164,47 +111,88 @@ proof_receipts:
                 - char_code
               value: true
             - args:
-                - comment
+                - radix_integer
               value: true
             - args:
-                - end
-              value: false
-            - args:
-                - float
+                - digit_groups
               value: true
-            - args:
-                - integer
-              value: true
-            - args:
-                - operator
-              value: false
             - args:
                 - rational
+              value: true
+            - args:
+                - special_float
+              value: true
+            - args:
+                - unicode_atom
+              value: true
+            - args:
+                - unicode_variable
+              value: true
+            - args:
+                - multi_line_quoted_atom
+              value: true
+            - args:
+                - multi_line_string
+              value: true
+            - args:
+                - line_comment
+              value: true
+            - args:
+                - block_comment
               value: true
             - args:
                 - shebang
               value: true
             - args:
-                - string
+                - wasm_value
               value: true
             - args:
-                - variable
+                - index_term
               value: true
-    certificate_digest: f8e45eedab6a18df4a82d6ce746beb13b6bd71f2e73b99b7c7ecbb31aae1a65f
+    certificate_digest: d4b1d594ea9b993a378d8d0796b31e1ba486b201ff875eff1fd69c55aa069526
     claim_bindings:
-      - claim_key: CLAIM-3A543BE7F509CFD2
-        requirement_id: REQ-AUTO-C460B818EDA9A21D
-        fact_id: FACT-PROP-754BCE2B3399FCCE
+      - claim_key: CLAIM-059852D8466742B7
+        requirement_id: REQ-syntax-unicode-names
+        fact_id: FACT-PROP-AD07520882EE0BE7
         binding: derived
         scope: harness
         obligation:
           kind: every_member
           members:
-            - atom
-            - comment
+            - unicode_atom
+            - unicode_variable
+          predicate: parses_as_one_node
+      - claim_key: CLAIM-F0ABE2285C580D61
+        requirement_id: REQ-syntax-multi-line-quotes
+        fact_id: FACT-PROP-81595D3EB8B04821
+        binding: derived
+        scope: harness
+        obligation:
+          kind: every_member
+          members:
+            - multi_line_quoted_atom
+            - multi_line_string
+          predicate: parses_as_one_node
+      - claim_key: CLAIM-8D148BF16745B66F
+        requirement_id: REQ-syntax-comments
+        fact_id: FACT-PROP-500FAD7A44A8B967
+        binding: derived
+        scope: harness
+        obligation:
+          kind: every_member
+          members:
+            - block_comment
+            - line_comment
+          predicate: parses_as_one_node
+      - claim_key: CLAIM-BC0FC4A1CC4A1354
+        requirement_id: REQ-syntax-shebang
+        fact_id: FACT-PROP-9B7A88CB8624A420
+        binding: derived
+        scope: harness
+        obligation:
+          kind: every_member
+          members:
             - shebang
-            - string
-            - variable
-          predicate: parses_examples
+          predicate: parses_as_one_node
 ---
 Rule certificate: `parsesExamples` parses every README example of a node type (Unicode atoms and variables, multi-line quoted text, both comment forms, `#!`) and checks the node it gives. Kibi calls it on every named node type of the generated parser.

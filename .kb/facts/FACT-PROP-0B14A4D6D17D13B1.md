@@ -1,5 +1,5 @@
 ---
-title: Parses Examples includes dict, dict_call
+title: Dict syntax parses as node types dict, dict_call
 status: active
 text_ref: mcp://kibi/model-requirement
 tags:
@@ -10,9 +10,9 @@ tags:
   - lane:strict
   - fact:property_value
 fact_kind: property_value
-subject_key: dicts.parser
-property_key: parses_examples
-canonical_key: mcp-kibi-model-requirement:dicts.parser:parses_examples:includes:dict_dict_call
+subject_key: syntax.dicts
+property_key: parses_as_node_type
+canonical_key: mcp-kibi-model-requirement:syntax.dicts:parses_as_node_type:includes:dict_dict_call
 operator: includes
 value_type: set
 value_set:

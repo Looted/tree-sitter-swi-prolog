@@ -1,18 +1,4 @@
 relationships:
-  - id: rel-6fffcc3075b6
-    type: implements
-    from: SYM-grammar-necks
-    to: REQ-AUTO-8BC043C7CC9A9876
-    created_at: "2026-10-30T23:36:52.071Z"
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-  - type: implements
-    from: SYM-grammar-necks
-    to: REQ-AUTO-CB9109F985E0A1B9
-    created_at: 2026-10-30T23:36:52.071Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-07b30c682a96
   - type: covered_by
     from: SYM-grammar-necks
     to: TEST-operators-default-table
@@ -27,3 +13,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99da1678e1a7
+  - type: implements
+    from: SYM-grammar-necks
+    to: REQ-operators-default-infix
+    created_at: 2026-12-31T20:49:35.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fed5da078db1

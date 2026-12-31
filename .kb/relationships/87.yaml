@@ -8,8 +8,8 @@ relationships:
     source: mcp://kibi/upsert
   - type: validates
     from: TEST-queries-highlights
-    to: REQ-AUTO-0BCBA82BF5EB995A
-    created_at: 2026-10-30T23:32:35.225Z
+    to: REQ-queries-highlights-token-captures
+    created_at: 2026-12-31T20:31:28.338Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-81516239257b
+    id: rel-8a3cb679a55b

@@ -1,11 +1,4 @@
 relationships:
-  - id: rel-8d5ab09fb9b8
-    type: implements
-    from: SYM-grammar-operator-names
-    to: REQ-AUTO-8BC043C7CC9A9876
-    created_at: "2026-10-30T23:25:23.924Z"
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
   - type: covered_by
     from: SYM-grammar-operator-names
     to: TEST-operators-default-table
@@ -13,13 +6,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-67fd55d33676
-  - type: implements
-    from: SYM-grammar-operator-names
-    to: REQ-AUTO-CB9109F985E0A1B9
-    created_at: 2026-10-30T23:25:37.134Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-74932327d34f
   - type: covered_by
     from: SYM-grammar-operator-names
     to: TEST-operators-library-tables
@@ -27,3 +13,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-661427e10185
+  - type: implements
+    from: SYM-grammar-operator-names
+    to: REQ-operators-default-infix
+    created_at: 2026-12-31T20:49:35.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56252215f2b0
+  - type: implements
+    from: SYM-grammar-operator-names
+    to: REQ-operators-declaration-prefixes
+    created_at: 2026-12-31T20:49:48.225Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0a9efa16694
+  - type: implements
+    from: SYM-grammar-operator-names
+    to: REQ-operators-clpfd
+    created_at: 2026-12-31T20:50:29.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f1ebe9ad818
+  - type: implements
+    from: SYM-grammar-operator-names
+    to: REQ-operators-chr
+    created_at: 2026-12-31T20:50:43.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-debc1d652f66
+  - type: implements
+    from: SYM-grammar-operator-names
+    to: REQ-operators-rdf-db
+    created_at: 2026-12-31T20:50:52.710Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59a6c40ec4d5
+  - type: implements
+    from: SYM-grammar-operator-names
+    to: REQ-operators-library-declarations
+    created_at: 2026-12-31T20:51:06.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-deca70badc56

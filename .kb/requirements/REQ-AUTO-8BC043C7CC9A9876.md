@@ -1,13 +1,14 @@
 ---
 title: 'The parser must support the default SWI-Prolog operator table, including : module qualification, => single-sided unification, =@=, >:<, :<, as, $, and the declaration prefixes dynamic, discontiguous, meta_predicate, multifile and table.'
-status: open
+status: closed
 text_ref: readme:README.md#L9
 tags:
-  - strict-modeling
-  - confidence:0.90
   - confidence-band:high
-  - provenance:readme-readme-md-l9
+  - confidence:0.90
+  - historical-status:superseded
   - lane:strict
+  - provenance:readme-readme-md-l9
+  - strict-modeling
 semantic_text: 'The parser must support the default SWI-Prolog operator table, including : module qualification, => single-sided unification, =@=, >:<, :<, as, $, and the declaration prefixes dynamic, discontiguous, meta_predicate, multifile and table.'
 logic_claims:
   - CLAIM-1C937690465FF6D4

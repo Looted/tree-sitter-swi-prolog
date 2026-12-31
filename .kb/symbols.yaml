@@ -42,6 +42,8 @@ symbols:
       - type: covered_by
         target: TEST-queries-tags
       - type: covered_by
+        target: TEST-syntax-clause-fields
+      - type: covered_by
         target: TEST-syntax-dicts
       - type: covered_by
         target: TEST-syntax-lexical
@@ -58,29 +60,59 @@ symbols:
       - type: implements
         target: REQ-AUTO-0307D6FD09C88974
       - type: implements
-        target: REQ-AUTO-2A03F61D571A151C
-      - type: implements
         target: REQ-AUTO-2EB5D8FC1F5670C3
       - type: implements
         target: REQ-AUTO-3F73C36BFAA4E7AD
-      - type: implements
-        target: REQ-AUTO-54C43C681D60ACFD
-      - type: implements
-        target: REQ-AUTO-575A7DACDE738B4E
       - type: implements
         target: REQ-AUTO-6E8A94EB729DF61C
       - type: implements
         target: REQ-AUTO-86BD3B0BF0F0C58F
       - type: implements
-        target: REQ-AUTO-8BC043C7CC9A9876
-      - type: implements
         target: REQ-AUTO-A16F3692FC411659
       - type: implements
-        target: REQ-AUTO-C460B818EDA9A21D
+        target: REQ-operators-chr
       - type: implements
-        target: REQ-AUTO-CB9109F985E0A1B9
+        target: REQ-operators-clpfd
       - type: implements
-        target: REQ-AUTO-EF2C5E65EAED7FE7
+        target: REQ-operators-declaration-prefixes
+      - type: implements
+        target: REQ-operators-default-infix
+      - type: implements
+        target: REQ-operators-library-declarations
+      - type: implements
+        target: REQ-operators-rdf-db
+      - type: implements
+        target: REQ-syntax-back-quoted-string
+      - type: implements
+        target: REQ-syntax-char-code
+      - type: implements
+        target: REQ-syntax-clause-fields
+      - type: implements
+        target: REQ-syntax-comments
+      - type: implements
+        target: REQ-syntax-digit-groups
+      - type: implements
+        target: REQ-syntax-multi-line-quotes
+      - type: implements
+        target: REQ-syntax-radix-integer
+      - type: implements
+        target: REQ-syntax-rational
+      - type: implements
+        target: REQ-syntax-shebang
+      - type: implements
+        target: REQ-syntax-special-float
+      - type: implements
+        target: REQ-syntax-string-literal
+      - type: implements
+        target: REQ-syntax-top-level-terms
+      - type: implements
+        target: REQ-syntax-unicode-names
+      - type: implements
+        target: REQ-syntax-wasm-forms
+      - type: implements
+        target: REQ-unknown-operator-error-in-clause
+      - type: implements
+        target: REQ-unknown-operator-recovery
   - id: SYM-grammar-operator-names
     title: OPERATOR_NAMES
     status: active
@@ -94,9 +126,17 @@ symbols:
       - type: covered_by
         target: TEST-operators-library-tables
       - type: implements
-        target: REQ-AUTO-8BC043C7CC9A9876
+        target: REQ-operators-chr
       - type: implements
-        target: REQ-AUTO-CB9109F985E0A1B9
+        target: REQ-operators-clpfd
+      - type: implements
+        target: REQ-operators-declaration-prefixes
+      - type: implements
+        target: REQ-operators-default-infix
+      - type: implements
+        target: REQ-operators-library-declarations
+      - type: implements
+        target: REQ-operators-rdf-db
   - id: SYM-proof-parses-as-operator
     title: parsesAsOperator
     status: active
@@ -110,9 +150,17 @@ symbols:
       - type: covered_by
         target: TEST-operators-library-tables
       - type: implements
-        target: REQ-AUTO-8BC043C7CC9A9876
+        target: REQ-operators-chr
       - type: implements
-        target: REQ-AUTO-CB9109F985E0A1B9
+        target: REQ-operators-clpfd
+      - type: implements
+        target: REQ-operators-declaration-prefixes
+      - type: implements
+        target: REQ-operators-default-infix
+      - type: implements
+        target: REQ-operators-library-declarations
+      - type: implements
+        target: REQ-operators-rdf-db
   - id: SYM-proof-operators-test
     title: operators.proof.test
     status: active
@@ -135,6 +183,8 @@ symbols:
       kind: agent
       recorded_at: 2026-10-30T23:31:32.524Z
     relationships:
+      - type: executable_for
+        target: TEST-syntax-clause-fields
       - type: executable_for
         target: TEST-syntax-dicts
       - type: executable_for
@@ -192,7 +242,7 @@ symbols:
       - type: covered_by
         target: TEST-queries-highlights
       - type: implements
-        target: REQ-AUTO-0BCBA82BF5EB995A
+        target: REQ-queries-highlights-token-captures
   - id: SYM-queries-tags
     title: tags
     status: active
@@ -206,7 +256,11 @@ symbols:
       - type: covered_by
         target: TEST-queries-tags
       - type: implements
-        target: REQ-AUTO-B3E92EA9ED11C179
+        target: REQ-tags-calls
+      - type: implements
+        target: REQ-tags-module-declarations
+      - type: implements
+        target: REQ-tags-predicate-definitions
   - id: SYM-queries-locals
     title: locals
     status: active
@@ -238,8 +292,6 @@ symbols:
       - type: implements
         target: REQ-AUTO-068378E78CCF8A38
       - type: implements
-        target: REQ-AUTO-54C43C681D60ACFD
-      - type: implements
         target: REQ-AUTO-D9317CC01F8900DD
   - id: SYM-grammar-infix-high
     title: INFIX_HIGH
@@ -254,9 +306,7 @@ symbols:
       - type: covered_by
         target: TEST-operators-library-tables
       - type: implements
-        target: REQ-AUTO-8BC043C7CC9A9876
-      - type: implements
-        target: REQ-AUTO-CB9109F985E0A1B9
+        target: REQ-operators-chr
   - id: SYM-grammar-infix-low
     title: INFIX_LOW
     status: active
@@ -270,9 +320,11 @@ symbols:
       - type: covered_by
         target: TEST-operators-library-tables
       - type: implements
-        target: REQ-AUTO-8BC043C7CC9A9876
+        target: REQ-operators-clpfd
       - type: implements
-        target: REQ-AUTO-CB9109F985E0A1B9
+        target: REQ-operators-default-infix
+      - type: implements
+        target: REQ-operators-rdf-db
   - id: SYM-grammar-prefix-high
     title: PREFIX_HIGH
     status: active
@@ -286,9 +338,9 @@ symbols:
       - type: covered_by
         target: TEST-operators-library-tables
       - type: implements
-        target: REQ-AUTO-8BC043C7CC9A9876
+        target: REQ-operators-declaration-prefixes
       - type: implements
-        target: REQ-AUTO-CB9109F985E0A1B9
+        target: REQ-operators-library-declarations
   - id: SYM-grammar-prefix-low
     title: PREFIX_LOW
     status: active
@@ -302,9 +354,11 @@ symbols:
       - type: covered_by
         target: TEST-operators-library-tables
       - type: implements
-        target: REQ-AUTO-8BC043C7CC9A9876
+        target: REQ-operators-chr
       - type: implements
-        target: REQ-AUTO-CB9109F985E0A1B9
+        target: REQ-operators-default-infix
+      - type: implements
+        target: REQ-syntax-wasm-forms
   - id: SYM-grammar-necks
     title: NECKS
     status: active
@@ -318,9 +372,7 @@ symbols:
       - type: covered_by
         target: TEST-operators-library-tables
       - type: implements
-        target: REQ-AUTO-8BC043C7CC9A9876
-      - type: implements
-        target: REQ-AUTO-CB9109F985E0A1B9
+        target: REQ-operators-default-infix
   - id: SYM-proof-parse
     title: parse
     status: active
@@ -339,6 +391,8 @@ symbols:
         target: TEST-queries-locals
       - type: executable_for
         target: TEST-queries-tags
+      - type: executable_for
+        target: TEST-syntax-clause-fields
       - type: executable_for
         target: TEST-syntax-dicts
       - type: executable_for
@@ -384,11 +438,7 @@ symbols:
       - type: implements
         target: REQ-AUTO-0307D6FD09C88974
       - type: implements
-        target: REQ-AUTO-2A03F61D571A151C
-      - type: implements
         target: REQ-AUTO-A16F3692FC411659
-      - type: implements
-        target: REQ-AUTO-C460B818EDA9A21D
   - id: SYM-grammar-top-level-term-types
     title: TOP_LEVEL_TERM_TYPES
     status: active
@@ -404,7 +454,7 @@ symbols:
       - type: implements
         target: REQ-AUTO-8646498CAB4538B3
       - type: implements
-        target: REQ-AUTO-EF2C5E65EAED7FE7
+        target: REQ-syntax-top-level-terms
   - id: SYM-grammar-token-types
     title: TOKEN_TYPES
     status: active
@@ -416,7 +466,7 @@ symbols:
       - type: covered_by
         target: TEST-queries-highlights
       - type: implements
-        target: REQ-AUTO-0BCBA82BF5EB995A
+        target: REQ-queries-highlights-token-captures
   - id: SYM-queries-tag-kinds
     title: TAG_KINDS
     status: active
@@ -428,7 +478,11 @@ symbols:
       - type: covered_by
         target: TEST-queries-tags
       - type: implements
-        target: REQ-AUTO-B3E92EA9ED11C179
+        target: REQ-tags-calls
+      - type: implements
+        target: REQ-tags-module-declarations
+      - type: implements
+        target: REQ-tags-predicate-definitions
   - id: SYM-proof-parses-examples
     title: parsesExamples
     status: active
@@ -444,11 +498,7 @@ symbols:
       - type: covered_by
         target: TEST-syntax-literals
       - type: implements
-        target: REQ-AUTO-2A03F61D571A151C
-      - type: implements
         target: REQ-AUTO-A16F3692FC411659
-      - type: implements
-        target: REQ-AUTO-C460B818EDA9A21D
   - id: SYM-proof-negates-as-prefix-minus
     title: negatesAsPrefixMinus
     status: active
@@ -535,19 +585,9 @@ symbols:
       - type: covered_by
         target: TEST-syntax-unknown-prefix-postfix
       - type: implements
-        target: REQ-AUTO-575A7DACDE738B4E
-  - id: SYM-proof-recovers-from-unknown-operator
-    title: recoversFromUnknownOperator
-    status: active
-    sourceFile: test/proof/harness.js
-    origin:
-      kind: agent
-      recorded_at: 2026-11-02T12:19:28.884Z
-    relationships:
-      - type: covered_by
-        target: TEST-syntax-unknown-prefix-postfix
+        target: REQ-unknown-operator-error-in-clause
       - type: implements
-        target: REQ-AUTO-575A7DACDE738B4E
+        target: REQ-unknown-operator-recovery
   - id: SYM-grammar-clause-end-followers
     title: CLAUSE_END_FOLLOWERS
     status: active
@@ -599,8 +639,6 @@ symbols:
         target: TEST-corpus-real-prolog
       - type: implements
         target: REQ-AUTO-068378E78CCF8A38
-      - type: implements
-        target: REQ-AUTO-54C43C681D60ACFD
   - id: SYM-check-corpus-meets-minimum
     title: meetsMinimum
     status: active
@@ -710,7 +748,11 @@ symbols:
       - type: covered_by
         target: TEST-queries-tags
       - type: implements
-        target: REQ-AUTO-B3E92EA9ED11C179
+        target: REQ-tags-calls
+      - type: implements
+        target: REQ-tags-module-declarations
+      - type: implements
+        target: REQ-tags-predicate-definitions
   - id: SYM-proof-examples
     title: EXAMPLES
     sourceFile: test/proof/harness.js
@@ -735,3 +777,188 @@ symbols:
     origin:
       kind: agent
       recorded_at: 2026-12-25T01:19:56.025Z
+    relationships:
+      - type: covered_by
+        target: TEST-syntax-unknown-prefix-postfix
+      - type: implements
+        target: REQ-unknown-operator-error-in-clause
+      - type: implements
+        target: REQ-unknown-operator-recovery
+  - id: SYM-proof-syntax-forms
+    title: SYNTAX_FORMS
+    status: active
+    sourceFile: test/proof/harness.js
+    symbol_role: config
+    origin:
+      kind: agent
+      recorded_at: 2026-12-31T20:37:05.463Z
+    relationships:
+      - type: covered_by
+        target: TEST-operators-library-tables
+      - type: covered_by
+        target: TEST-syntax-lexical
+      - type: covered_by
+        target: TEST-syntax-literals
+      - type: implements
+        target: REQ-syntax-string-literal
+  - id: SYM-proof-syntax-form-names
+    title: SYNTAX_FORM_NAMES
+    status: active
+    sourceFile: test/proof/harness.js
+    origin:
+      kind: agent
+      recorded_at: 2026-12-31T20:37:06.723Z
+    relationships:
+      - type: covered_by
+        target: TEST-operators-library-tables
+      - type: covered_by
+        target: TEST-syntax-lexical
+      - type: covered_by
+        target: TEST-syntax-literals
+      - type: implements
+        target: REQ-syntax-string-literal
+  - id: SYM-proof-parses-as-one-node
+    title: parsesAsOneNode
+    status: active
+    sourceFile: test/proof/harness.js
+    origin:
+      kind: agent
+      recorded_at: 2026-12-31T20:37:08.476Z
+    relationships:
+      - type: covered_by
+        target: TEST-operators-library-tables
+      - type: covered_by
+        target: TEST-syntax-lexical
+      - type: covered_by
+        target: TEST-syntax-literals
+      - type: implements
+        target: REQ-syntax-string-literal
+      - type: implements
+        target: REQ-syntax-wasm-forms
+  - id: SYM-proof-error-stays-in-clause
+    title: errorStaysInClause
+    status: active
+    sourceFile: test/proof/harness.js
+    origin:
+      kind: agent
+      recorded_at: 2026-12-31T20:37:09.720Z
+    relationships:
+      - type: covered_by
+        target: TEST-syntax-unknown-prefix-postfix
+      - type: implements
+        target: REQ-unknown-operator-error-in-clause
+  - id: SYM-proof-clause-samples
+    title: CLAUSE_SAMPLES
+    status: active
+    sourceFile: test/proof/harness.js
+    symbol_role: config
+    origin:
+      kind: agent
+      recorded_at: 2026-12-31T20:37:12.139Z
+    relationships:
+      - type: covered_by
+        target: TEST-syntax-clause-fields
+      - type: implements
+        target: REQ-syntax-clause-fields
+  - id: SYM-proof-clause-kinds
+    title: CLAUSE_KINDS
+    status: active
+    sourceFile: test/proof/harness.js
+    origin:
+      kind: agent
+      recorded_at: 2026-12-31T20:37:13.400Z
+    relationships:
+      - type: covered_by
+        target: TEST-syntax-clause-fields
+      - type: implements
+        target: REQ-syntax-clause-fields
+  - id: SYM-proof-recovers-at-next-clause
+    title: recoversAtNextClause
+    status: active
+    sourceFile: test/proof/harness.js
+    origin:
+      kind: agent
+      recorded_at: 2026-12-31T20:41:42.031Z
+    relationships:
+      - type: covered_by
+        target: TEST-syntax-unknown-prefix-postfix
+      - type: implements
+        target: REQ-unknown-operator-recovery
+  - id: SYM-proof-has-clause-fields
+    title: hasClauseFields
+    status: active
+    sourceFile: test/proof/harness.js
+    origin:
+      kind: agent
+      recorded_at: 2026-12-31T20:44:08.470Z
+    relationships:
+      - type: covered_by
+        target: TEST-syntax-clause-fields
+      - type: implements
+        target: REQ-syntax-clause-fields
+  - id: SYM-proof-tags-expected-names
+    title: tagsExpectedNames
+    status: active
+    sourceFile: test/proof/harness.js
+    origin:
+      kind: agent
+      recorded_at: 2026-12-31T20:46:09.171Z
+    relationships:
+      - type: covered_by
+        target: TEST-queries-tags
+      - type: implements
+        target: REQ-tags-calls
+      - type: implements
+        target: REQ-tags-module-declarations
+      - type: implements
+        target: REQ-tags-predicate-definitions
+  - id: SYM-proof-tags-of
+    title: tagsOf
+    status: active
+    sourceFile: test/proof/harness.js
+    origin:
+      kind: agent
+      recorded_at: 2026-12-31T20:57:07.186Z
+    relationships:
+      - type: covered_by
+        target: TEST-queries-tags
+      - type: implements
+        target: REQ-tags-calls
+      - type: implements
+        target: REQ-tags-module-declarations
+      - type: implements
+        target: REQ-tags-predicate-definitions
+  - id: SYM-proof-tag-source
+    title: TAG_SOURCE
+    status: active
+    sourceFile: test/proof/harness.js
+    symbol_role: config
+    origin:
+      kind: agent
+      recorded_at: 2026-12-31T20:57:08.483Z
+    relationships:
+      - type: covered_by
+        target: TEST-queries-tags
+      - type: implements
+        target: REQ-tags-calls
+      - type: implements
+        target: REQ-tags-module-declarations
+      - type: implements
+        target: REQ-tags-predicate-definitions
+  - id: SYM-proof-tag-expectations
+    title: TAG_EXPECTATIONS
+    status: active
+    sourceFile: test/proof/harness.js
+    symbol_role: config
+    origin:
+      kind: agent
+      recorded_at: 2026-12-31T20:57:09.762Z
+    relationships:
+      - type: covered_by
+        target: TEST-queries-tags
+      - type: implements
+        target: REQ-tags-calls
+      - type: implements
+        target: REQ-tags-module-declarations
+      - type: implements
+        target: REQ-tags-predicate-definitions

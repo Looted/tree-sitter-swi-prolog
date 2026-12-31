@@ -1,13 +1,14 @@
 ---
 title: An unknown prefix or postfix operator must produce an ERROR node for that term only, and the parser must recover at the next clause.
-status: open
+status: closed
 text_ref: readme:README.md#L37
 tags:
-  - strict-modeling
-  - confidence:0.90
   - confidence-band:high
-  - provenance:readme-readme-md-l36
+  - confidence:0.90
+  - historical-status:superseded
   - lane:strict
+  - provenance:readme-readme-md-l36
+  - strict-modeling
 semantic_text: An unknown prefix or postfix operator must produce an ERROR node for that term only, and the parser must recover at the next clause.
 logic_claims:
   - CLAIM-C6B7A283A9D4D6DD

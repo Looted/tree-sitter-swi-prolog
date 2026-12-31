@@ -26,14 +26,20 @@ semantic_inventory:
       end: 119
 origin:
   kind: import
-  ref: readme:README.md#L29
-  recorded_at: '2026-10-30T19:53:05.107Z'
+  ref: 'readme:README.md#L29; why and merge: Piotr, project thread 2026-12-31: "Approved" (approving the drafted firm-rule changes in kibi-quality/tree-sitter-swi-prolog-firm-rule-draft.md)'
+  recorded_at: '2026-12-31T20:27:19.009Z'
 firmness: firm
 required_evidence: asserted
 id: REQ-AUTO-068378E78CCF8A38
 type: req
+rationale: So the parser handles the Prolog that real SWI-Prolog projects are written in, not only ISO core (README, line 7).
+approval_ref: 'Piotr, project thread 2026-12-31: "Approved" (approving the drafted firm-rule changes in kibi-quality/tree-sitter-swi-prolog-firm-rule-draft.md)'
 ---
 CI must fail if fewer than 99.5% of top-level terms in SWI-Prolog's own boot/ and library/ sources parse without errors.
+
+## Why this changed
+
+On 2026-12-31 Piotr approved merging REQ-AUTO-54C43C681D60ACFD into this rule. That rule ("The parser must parse the Prolog that real SWI-Prolog projects are written in, not only ISO core") answered the same question and was proved by this rule's corpus gate, so it is now this rule's why, and this rule supersedes it.
 
 ## Source
 

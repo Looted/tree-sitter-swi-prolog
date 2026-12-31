@@ -1,7 +1,7 @@
 ---
 title: The vX.Y.Z tag and GitHub release must be created by the Release workflow.
 status: open
-text_ref: readme:README.md#L79
+text_ref: readme:README.md#L79-L81
 tags:
   - strict-modeling
   - confidence:0.80
@@ -31,12 +31,14 @@ origin:
   recorded_at: '2026-11-02T12:13:44.572Z'
 id: REQ-AUTO-65EF0234A0D677D8
 type: req
+approval_ref: 'Piotr, project thread 2026-12-31: "Approved" (approving the drafted firm-rule changes in kibi-quality/tree-sitter-swi-prolog-firm-rule-draft.md); item 11, reasons'
+rationale: So releases are reproducible and the changelog is complete (reason proposed in the 2026-12-31 cleanup draft and approved by Piotr).
 ---
 The vX.Y.Z tag and GitHub release must be created by the Release workflow.
 
 ## Context
 
-Replaces "Tags and releases must not be created by hand" (REQ-AUTO-53A457EEBD3E6B24). Piotr set the proof boundary to what the repository's own code can show: the code shows that the Release workflow's `github` job creates the tag and the release with `gh release create`. Stopping someone from creating one by hand is a GitHub tag ruleset, which lives outside the repository. Requested by Piotr on 2026-11-02.
+So releases are reproducible and the changelog is complete (reason proposed in the 2026-12-31 cleanup draft and approved by Piotr).
 
 ## Why this changed
 
@@ -46,4 +48,4 @@ The old statement, "Tags and releases must not be created by hand", cannot be sh
 
 > Merging that pull request releases the new version: the `vX.Y.Z` tag and GitHub release (with the changelog section as notes and the Wasm parser attached), npm, crates.io and PyPI. [...] Don't create tags or releases by hand.
 
-Source: tree-sitter-swi-prolog README - README.md#L75-L77
+Source: tree-sitter-swi-prolog README - README.md#L79-L81

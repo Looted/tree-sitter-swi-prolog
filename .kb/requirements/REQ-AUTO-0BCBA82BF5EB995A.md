@@ -1,13 +1,14 @@
 ---
 title: queries/highlights.scm must provide syntax highlighting.
-status: open
+status: closed
 text_ref: readme:README.md#L44
 tags:
-  - strict-modeling
-  - confidence:0.90
   - confidence-band:high
-  - provenance:readme-readme-md-l43
+  - confidence:0.90
+  - historical-status:superseded
   - lane:strict
+  - provenance:readme-readme-md-l43
+  - strict-modeling
 semantic_text: queries/highlights.scm must provide syntax highlighting.
 logic_claims:
   - CLAIM-C4EB7C9AFF4E6A06

@@ -1,5 +1,5 @@
 ---
-title: Operators Parser
+title: Operator table
 status: active
 text_ref: readme:README.md#L10
 tags:
@@ -11,8 +11,8 @@ tags:
   - fact:subject
   - provenance:readme-readme-md-l9
 fact_kind: subject
-subject_key: operators.parser
-canonical_key: operators.parser
+subject_key: operators.table
+canonical_key: operators.table
 claim_key: CLAIM-9A45385A4FD82753
 claim_text: The parser must support operators from library(clpfd), library(chr), library(semweb/rdf_db) and library(wasm), and the rdf_meta, persistent, record and html_meta declarations.
 origin:

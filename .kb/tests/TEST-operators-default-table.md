@@ -7,10 +7,10 @@ proof_contract:
   version: kibi.proof-contract.v1
   integration: unit
   success_policy: all_required_first_attempt
-  kind: rule
   required_proofs:
     - symbol_id: SYM-proof-operators-test
       target: default
+  kind: rule
   predicate_source:
     parses_as_operator:
       symbol_id: SYM-proof-parses-as-operator
@@ -22,7 +22,8 @@ proof_contract:
       symbol_id: SYM-grammar-operator-names
       export: OPERATOR_NAMES
   proves:
-    - CLAIM-1C937690465FF6D4
+    - CLAIM-5BEF555958EE9DA9
+    - CLAIM-F4B3B67747609357
 origin:
   kind: agent
   recorded_at: '2026-10-30T23:25:18.650Z'
@@ -30,20 +31,20 @@ id: TEST-operators-default-table
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-57d14ee1b1804f9060c1473b
+    receipt_id: PR-a9348152619ef89adb1d6578
     test_id: TEST-operators-default-table
     scope: end_to_end
     outcome: passed
-    code_snapshot: cda56f4baebac1fe4c7a7013505789529b76a88025b2529af9c8ce8d8d505d5c
+    code_snapshot: f121732bc56acf55cbe581e9e729e4ec8758cd4d71e6c1cce39968be776eee40
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:31:12.430Z'
-    finished_at: '2026-12-31T19:31:19.379Z'
-    artifact_digest: 9a256b46488b1fa9785a761085696bdaf66667bd4fd56de1bbc1262f670ef10d
-    contract_hash: e2deb89e0458fd7cdebef0c8aead439f94664dd166c08ae81fe48ecd3981df28
-    binding_hash: 68f1991d1f8db1cb79eccf43c83766c1c1454e6acb3c31b0ba73bcbc34d40081
-    fingerprint: a6ae946435779d6846d60aa7d32eddbe8eba66bb003f60d1deae1b72ac55a752
+    started_at: '2026-12-31T20:53:44.160Z'
+    finished_at: '2026-12-31T20:53:55.058Z'
+    artifact_digest: bbf2b57e083e55fc874b4e618aa3104c936e6b53175a264d7f8f6a09821ae957
+    contract_hash: 4e85ca1dcb81d401be00b54ba631b756635e090d1eceb6162eaa45f8c3c0195f
+    binding_hash: 802bda5f8f3e337153636f15cb53a1a3c84ac29c3bb6d848be4899de763628b1
+    fingerprint: 0fe6619f3aa8a2c9809700460b80909114c084a55e85f630569450abbae3b6d2
     fingerprint_components:
-      contract: e2deb89e0458fd7cdebef0c8aead439f94664dd166c08ae81fe48ecd3981df28
+      contract: 4e85ca1dcb81d401be00b54ba631b756635e090d1eceb6162eaa45f8c3c0195f
       integration: af87672080273366855cb4df145063c269d9f3126f8fdd25ceb7fb1373fea76d
       command: 299e4663ffa1f966e4081e6a5aed2b64cbe3a0e010b03f09d04d5616344a1346
       bindings: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -452,9 +453,9 @@ proof_receipts:
               value: true
     certificate_digest: 0a3d79784e8e41e616d7a9553cf1838d8b3b5ff2dcabc69e003f119e9dee2a65
     claim_bindings:
-      - claim_key: CLAIM-1C937690465FF6D4
-        requirement_id: REQ-AUTO-8BC043C7CC9A9876
-        fact_id: FACT-PROP-63F04692762B7E4A
+      - claim_key: CLAIM-5BEF555958EE9DA9
+        requirement_id: REQ-operators-default-infix
+        fact_id: FACT-PROP-5A5DD13C113DFBF1
         binding: derived
         scope: harness
         obligation:
@@ -467,6 +468,15 @@ proof_receipts:
             - '=@='
             - '>:<'
             - as
+          predicate: parses_as_operator
+      - claim_key: CLAIM-F4B3B67747609357
+        requirement_id: REQ-operators-declaration-prefixes
+        fact_id: FACT-PROP-8F451DF5E5941ACF
+        binding: derived
+        scope: harness
+        obligation:
+          kind: every_member
+          members:
             - discontiguous
             - dynamic
             - meta_predicate

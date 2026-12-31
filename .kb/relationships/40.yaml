@@ -1,0 +1,15 @@
+relationships:
+  - id: rel-2a7ab373462a
+    type: implements
+    from: SYM-proof-error-stays-in-clause
+    to: REQ-unknown-operator-error-in-clause
+    created_at: "2026-12-31T20:40:38.316Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: covered_by
+    from: SYM-proof-error-stays-in-clause
+    to: TEST-syntax-unknown-prefix-postfix
+    created_at: 2026-12-31T20:42:11.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f098fd2a4db

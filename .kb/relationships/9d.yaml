@@ -13,10 +13,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f874a060ee2d
-  - type: specified_by
-    from: REQ-AUTO-CB9109F985E0A1B9
-    to: SCEN-operators-library-tables
-    created_at: 2026-10-30T23:25:31.259Z
+  - type: implements
+    from: SYM-proof-tags-of
+    to: REQ-tags-predicate-definitions
+    created_at: 2026-12-31T20:57:07.252Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-a7aecb502a99
+    id: rel-8c079d5ad8ad
+  - type: implements
+    from: SYM-proof-tags-of
+    to: REQ-tags-module-declarations
+    created_at: 2026-12-31T20:57:07.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-519f14585edd
+  - type: implements
+    from: SYM-proof-tags-of
+    to: REQ-tags-calls
+    created_at: 2026-12-31T20:57:07.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3659cf7e6117
+  - type: covered_by
+    from: SYM-proof-tags-of
+    to: TEST-queries-tags
+    created_at: 2026-12-31T20:57:07.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4297fb00263

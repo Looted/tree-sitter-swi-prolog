@@ -7,14 +7,19 @@ proof_contract:
   version: kibi.proof-contract.v1
   integration: unit
   success_policy: all_required_first_attempt
-  kind: rule
   required_proofs:
     - symbol_id: SYM-proof-syntax-tests
       target: default
+  kind: rule
   predicate_source:
-    recovers_from_unknown_operator:
-      symbol_id: SYM-proof-recovers-from-unknown-operator
-      export: recoversFromUnknownOperator
+    error_stays_in_clause:
+      symbol_id: SYM-proof-error-stays-in-clause
+      export: errorStaysInClause
+      harness_for:
+        - SYM-grammar-rules
+    recovers_at_next_clause:
+      symbol_id: SYM-proof-recovers-at-next-clause
+      export: recoversAtNextClause
       harness_for:
         - SYM-grammar-rules
   domains:
@@ -22,7 +27,8 @@ proof_contract:
       symbol_id: SYM-proof-unknown-operator-positions
       export: UNKNOWN_OPERATOR_POSITIONS
   proves:
-    - CLAIM-C6B7A283A9D4D6DD
+    - CLAIM-DDE7F2C57D41733A
+    - CLAIM-C2251A9A6A024B74
 origin:
   kind: agent
   recorded_at: '2026-11-02T12:19:23.864Z'
@@ -30,20 +36,20 @@ id: TEST-syntax-unknown-prefix-postfix
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-8cbf38ff5ecf094cfe992a68
+    receipt_id: PR-2a824976cce0a8cf90b9a663
     test_id: TEST-syntax-unknown-prefix-postfix
     scope: end_to_end
     outcome: passed
-    code_snapshot: cda56f4baebac1fe4c7a7013505789529b76a88025b2529af9c8ce8d8d505d5c
+    code_snapshot: f121732bc56acf55cbe581e9e729e4ec8758cd4d71e6c1cce39968be776eee40
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:31:12.430Z'
-    finished_at: '2026-12-31T19:31:19.379Z'
-    artifact_digest: 9a256b46488b1fa9785a761085696bdaf66667bd4fd56de1bbc1262f670ef10d
-    contract_hash: 11eecf9b1001a9706626a5bd18b1d89801afbe9664dc67cbb684c41e92072a86
-    binding_hash: 5709377bc73966077800c689178ab3d24a9957d67ebe4b7ec3dfe2a8f85e9eac
-    fingerprint: 0d6f3d8e0ad8835a911932b078f24715656b6aa79484996eba981648b32c8b2a
+    started_at: '2026-12-31T20:53:44.160Z'
+    finished_at: '2026-12-31T20:53:55.058Z'
+    artifact_digest: bbf2b57e083e55fc874b4e618aa3104c936e6b53175a264d7f8f6a09821ae957
+    contract_hash: 2040cfa63da1669ad700964816c2ddbe6cdc67c9f02723e145979f2dee7cbdba
+    binding_hash: 94cd288ff4fbfb6735881792f34f237557b136c543dc5edf8c7424c8dd931570
+    fingerprint: 8a7ff06c8124248abdd58176b937fbd1e3705e7f72ab69de9e42081a919da898
     fingerprint_components:
-      contract: 11eecf9b1001a9706626a5bd18b1d89801afbe9664dc67cbb684c41e92072a86
+      contract: 2040cfa63da1669ad700964816c2ddbe6cdc67c9f02723e145979f2dee7cbdba
       integration: af87672080273366855cb4df145063c269d9f3126f8fdd25ceb7fb1373fea76d
       command: 299e4663ffa1f966e4081e6a5aed2b64cbe3a0e010b03f09d04d5616344a1346
       bindings: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -79,8 +85,8 @@ proof_receipts:
             - prefix
             - postfix
       predicates:
-        recovers_from_unknown_operator:
-          symbol_id: SYM-proof-recovers-from-unknown-operator
+        error_stays_in_clause:
+          symbol_id: SYM-proof-error-stays-in-clause
           arg_types:
             - operator_position
           rows:
@@ -90,11 +96,22 @@ proof_receipts:
             - args:
                 - postfix
               value: true
-    certificate_digest: eb74328d01aac9ec607610c29f28f0b3c118e343990b82c096f6edf5f950b464
+        recovers_at_next_clause:
+          symbol_id: SYM-proof-recovers-at-next-clause
+          arg_types:
+            - operator_position
+          rows:
+            - args:
+                - prefix
+              value: true
+            - args:
+                - postfix
+              value: true
+    certificate_digest: 1c6ccac40230bcbc06516a24bbe54ebe1680134d48fdb7c62004166bf6f5ae6e
     claim_bindings:
-      - claim_key: CLAIM-C6B7A283A9D4D6DD
-        requirement_id: REQ-AUTO-575A7DACDE738B4E
-        fact_id: FACT-PROP-EC8D4F45D9A9B658
+      - claim_key: CLAIM-DDE7F2C57D41733A
+        requirement_id: REQ-unknown-operator-error-in-clause
+        fact_id: FACT-PROP-33EC738BCB488F7E
         binding: derived
         scope: harness
         obligation:
@@ -102,6 +119,17 @@ proof_receipts:
           members:
             - postfix
             - prefix
-          predicate: recovers_from_unknown_operator
+          predicate: error_stays_in_clause
+      - claim_key: CLAIM-C2251A9A6A024B74
+        requirement_id: REQ-unknown-operator-recovery
+        fact_id: FACT-PROP-C3037FAEFA64E797
+        binding: derived
+        scope: harness
+        obligation:
+          kind: every_member
+          members:
+            - postfix
+            - prefix
+          predicate: recovers_at_next_clause
 ---
 Rule certificate: Kibi calls recoversFromUnknownOperator on prefix and postfix and checks that each sample clause's error stays inside that clause.

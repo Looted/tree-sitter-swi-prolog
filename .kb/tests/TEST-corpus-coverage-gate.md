@@ -19,7 +19,6 @@ proof_contract:
     field: run
   proves:
     - CLAIM-AA6721CEB10806BB
-    - CLAIM-CDF1760D312B3643
 origin:
   kind: agent
   recorded_at: '2026-10-30T23:33:17.598Z'
@@ -27,20 +26,20 @@ id: TEST-corpus-coverage-gate
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-111c7b357832b0c44d2189a8
+    receipt_id: PR-c064e10cb0f2ee56860f052a
     test_id: TEST-corpus-coverage-gate
     scope: end_to_end
     outcome: passed
-    code_snapshot: cda56f4baebac1fe4c7a7013505789529b76a88025b2529af9c8ce8d8d505d5c
+    code_snapshot: f121732bc56acf55cbe581e9e729e4ec8758cd4d71e6c1cce39968be776eee40
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:31:12.430Z'
-    finished_at: '2026-12-31T19:31:19.379Z'
-    artifact_digest: 9a256b46488b1fa9785a761085696bdaf66667bd4fd56de1bbc1262f670ef10d
-    contract_hash: f5374fb45b31c81c1cca21ce5e03c63f436d6abe7d506ba6e939d3b9841db605
-    binding_hash: f8b6c3c92bb79d40ed1063ddde67f5230e8534976024db6048aba28415865c07
-    fingerprint: 997fd5de4bedc53dfc8a54eca43e02008137ee064b85bb4bf35e045a864266cc
+    started_at: '2026-12-31T20:53:44.160Z'
+    finished_at: '2026-12-31T20:53:55.058Z'
+    artifact_digest: bbf2b57e083e55fc874b4e618aa3104c936e6b53175a264d7f8f6a09821ae957
+    contract_hash: a7c6e45dc92a6407a16d80fa57cf982f0e68d41241c90e4eef77e7678eccfa5c
+    binding_hash: 00c5e53f8c9b33d2fa00a6e06f27137e5efe8e7655044c659471bc0fdf1fb94b
+    fingerprint: 4d061abb79a323284321e46829261c43ff0c4e2d67f5a26e1be7d6397cf6a77d
     fingerprint_components:
-      contract: f5374fb45b31c81c1cca21ce5e03c63f436d6abe7d506ba6e939d3b9841db605
+      contract: a7c6e45dc92a6407a16d80fa57cf982f0e68d41241c90e4eef77e7678eccfa5c
       integration: af87672080273366855cb4df145063c269d9f3126f8fdd25ceb7fb1373fea76d
       command: 299e4663ffa1f966e4081e6a5aed2b64cbe3a0e010b03f09d04d5616344a1346
       bindings: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -97,16 +96,6 @@ proof_receipts:
           kind: set_relation
           members:
             - git clone https://github.com/SWI-Prolog/swipl-devel examples/swipl-devel --depth=1 --filter=blob:none
-            - node scripts/check-corpus.mjs --min 0.995 examples/swipl-devel/boot examples/swipl-devel/library
-          operator: includes
-      - claim_key: CLAIM-CDF1760D312B3643
-        requirement_id: REQ-AUTO-54C43C681D60ACFD
-        fact_id: FACT-PROP-AAEAA668C6FE5485
-        binding: derived
-        scope: source
-        obligation:
-          kind: set_relation
-          members:
             - node scripts/check-corpus.mjs --min 0.995 examples/swipl-devel/boot examples/swipl-devel/library
           operator: includes
 ---

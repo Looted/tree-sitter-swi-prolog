@@ -1,13 +1,14 @@
 ---
 title: 'The parser must support Unicode atoms and variables, multi-line quoted text, % and /* */ comments, and a leading #! line.'
-status: open
+status: closed
 text_ref: readme:README.md#L13
 tags:
-  - strict-modeling
-  - confidence:0.90
   - confidence-band:high
-  - provenance:readme-readme-md-l13
+  - confidence:0.90
+  - historical-status:superseded
   - lane:strict
+  - provenance:readme-readme-md-l13
+  - strict-modeling
 semantic_text: 'The parser must support Unicode atoms and variables, multi-line quoted text, % and /* */ comments, and a leading #! line.'
 logic_claims:
   - CLAIM-3A543BE7F509CFD2

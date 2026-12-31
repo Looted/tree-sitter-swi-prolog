@@ -8,8 +8,15 @@ relationships:
     source: mcp://kibi/upsert
   - type: validates
     from: TEST-syntax-unknown-prefix-postfix
-    to: REQ-AUTO-575A7DACDE738B4E
-    created_at: 2026-11-02T12:19:23.871Z
+    to: REQ-unknown-operator-error-in-clause
+    created_at: 2026-12-31T20:40:30.320Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-d7422f8ba4a5
+    id: rel-aa19dbaf7db9
+  - type: validates
+    from: TEST-syntax-unknown-prefix-postfix
+    to: REQ-unknown-operator-recovery
+    created_at: 2026-12-31T20:40:45.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79f705682872

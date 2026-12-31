@@ -1,13 +1,14 @@
 ---
 title: Every top-level term must be a clause with head, neck and body fields, a directive or a query.
-status: open
+status: closed
 text_ref: readme:README.md#L16
 tags:
-  - strict-modeling
-  - confidence:0.90
   - confidence-band:high
-  - provenance:readme-readme-md-l15
+  - confidence:0.90
+  - historical-status:superseded
   - lane:strict
+  - provenance:readme-readme-md-l15
+  - strict-modeling
 semantic_text: Every top-level term must be a clause with head, neck and body fields, a directive or a query.
 logic_claims:
   - CLAIM-AD1DB6E52F6BEADE

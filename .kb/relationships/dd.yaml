@@ -6,13 +6,6 @@ relationships:
     created_at: "2026-11-16T18:03:13.389Z"
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-  - type: implements
-    from: SYM-check-corpus-count-terms
-    to: REQ-AUTO-54C43C681D60ACFD
-    created_at: 2026-11-16T18:03:13.390Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ad8ae73c3ebd
   - type: covered_by
     from: SYM-check-corpus-count-terms
     to: TEST-corpus-coverage-gate

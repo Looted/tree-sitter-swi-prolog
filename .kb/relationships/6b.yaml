@@ -22,22 +22,92 @@ relationships:
     id: rel-14bdc1cd89bc
   - type: validates
     from: TEST-syntax-literals
-    to: REQ-AUTO-2A03F61D571A151C
-    created_at: 2026-10-30T23:31:54.254Z
+    to: REQ-syntax-string-literal
+    created_at: 2026-12-31T20:46:41.266Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-12d736ebdf79
+    id: rel-da18d2b66043
+  - type: validates
+    from: TEST-syntax-literals
+    to: REQ-syntax-back-quoted-string
+    created_at: 2026-12-31T20:46:58.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0af29cb0ed28
+  - type: validates
+    from: TEST-syntax-literals
+    to: REQ-syntax-char-code
+    created_at: 2026-12-31T20:47:02.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-275dbaa6e160
+  - type: validates
+    from: TEST-syntax-literals
+    to: REQ-syntax-radix-integer
+    created_at: 2026-12-31T20:47:06.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df741cccbdab
+  - type: validates
+    from: TEST-syntax-literals
+    to: REQ-syntax-digit-groups
+    created_at: 2026-12-31T20:47:10.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f83fd71d9c0
+  - type: validates
+    from: TEST-syntax-literals
+    to: REQ-syntax-rational
+    created_at: 2026-12-31T20:47:14.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e18a950d53fa
+  - type: validates
+    from: TEST-syntax-literals
+    to: REQ-syntax-special-float
+    created_at: 2026-12-31T20:47:18.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca4efef5f037
   - type: implements
     from: SYM-proof-parses-as-operator
-    to: REQ-AUTO-8BC043C7CC9A9876
-    created_at: 2026-10-30T23:34:07.484Z
+    to: REQ-operators-default-infix
+    created_at: 2026-12-31T20:49:35.052Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-09f620e7f87c
+    id: rel-80925d901326
   - type: implements
     from: SYM-proof-parses-as-operator
-    to: REQ-AUTO-CB9109F985E0A1B9
-    created_at: 2026-10-30T23:34:10.210Z
+    to: REQ-operators-declaration-prefixes
+    created_at: 2026-12-31T20:49:49.420Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-76fd6544606d
+    id: rel-88047fcfbb54
+  - type: implements
+    from: SYM-proof-parses-as-operator
+    to: REQ-operators-clpfd
+    created_at: 2026-12-31T20:50:29.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a5cfce71878
+  - type: implements
+    from: SYM-proof-parses-as-operator
+    to: REQ-operators-chr
+    created_at: 2026-12-31T20:50:44.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf53b05dd0ad
+  - type: implements
+    from: SYM-proof-parses-as-operator
+    to: REQ-operators-rdf-db
+    created_at: 2026-12-31T20:50:53.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d56af9594f42
+  - type: implements
+    from: SYM-proof-parses-as-operator
+    to: REQ-operators-library-declarations
+    created_at: 2026-12-31T20:51:08.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-956737093443

@@ -1,11 +1,4 @@
 relationships:
-  - id: rel-e63eee7ce4cf
-    type: implements
-    from: SYM-grammar-token-types
-    to: REQ-AUTO-0BCBA82BF5EB995A
-    created_at: "2026-10-31T18:40:03.280Z"
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
   - type: covered_by
     from: SYM-grammar-token-types
     to: TEST-queries-highlights
@@ -13,3 +6,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a07621cad6fb
+  - type: implements
+    from: SYM-grammar-token-types
+    to: REQ-queries-highlights-token-captures
+    created_at: 2026-12-31T20:31:28.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ba55ff4d0c2

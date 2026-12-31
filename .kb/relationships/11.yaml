@@ -6,13 +6,6 @@ relationships:
     created_at: "2026-10-30T19:53:04.751Z"
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-  - type: specified_by
-    from: REQ-AUTO-C460B818EDA9A21D
-    to: SCEN-syntax-lexical
-    created_at: 2026-10-30T23:32:01.540Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-07dc1b0bc42a
   - type: requires_property
     from: REQ-AUTO-C460B818EDA9A21D
     to: FACT-PROP-754BCE2B3399FCCE
@@ -20,3 +13,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35266ed9f369
+  - type: constrains
+    from: REQ-queries-highlights-token-captures
+    to: FACT-SUBJECT-818EA6D6FB36B74F
+    created_at: 2026-12-31T20:31:28.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1c8381c2872
+  - type: specified_by
+    from: REQ-queries-highlights-token-captures
+    to: SCEN-queries-highlights
+    created_at: 2026-12-31T20:31:28.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48f79e825ebf
+  - type: supersedes
+    from: REQ-queries-highlights-token-captures
+    to: REQ-AUTO-0BCBA82BF5EB995A
+    created_at: 2026-12-31T20:31:28.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5e49218d746
+  - type: requires_property
+    from: REQ-queries-highlights-token-captures
+    to: FACT-PROP-3B87F50E8377E1C2
+    created_at: 2026-12-31T20:31:57.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0377f7faaeb3

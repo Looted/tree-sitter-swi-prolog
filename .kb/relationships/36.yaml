@@ -8,8 +8,15 @@ relationships:
     source: mcp://kibi/upsert
   - type: implements
     from: SYM-proof-unknown-operator-positions
-    to: REQ-AUTO-575A7DACDE738B4E
-    created_at: 2026-11-02T12:20:12.108Z
+    to: REQ-unknown-operator-error-in-clause
+    created_at: 2026-12-31T20:40:30.320Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-e074ed527120
+    id: rel-4a5cb72f7657
+  - type: implements
+    from: SYM-proof-unknown-operator-positions
+    to: REQ-unknown-operator-recovery
+    created_at: 2026-12-31T20:40:42.309Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42446a7e7dee

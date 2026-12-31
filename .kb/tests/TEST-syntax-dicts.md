@@ -12,7 +12,7 @@ proof_contract:
       target: default
   kind: rule
   predicate_source:
-    parses_examples:
+    parses_as_node_type:
       symbol_id: SYM-proof-parses-examples
       export: parsesExamples
       harness_for:
@@ -30,20 +30,20 @@ id: TEST-syntax-dicts
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-a998724a091d34bb127cb44c
+    receipt_id: PR-0beb1f8549a1164ec5c17bee
     test_id: TEST-syntax-dicts
     scope: end_to_end
     outcome: passed
-    code_snapshot: cda56f4baebac1fe4c7a7013505789529b76a88025b2529af9c8ce8d8d505d5c
+    code_snapshot: 89e3c1bf1b8f96213ed550dcad360a990c90f5dc7794cf5345519e9d2d61cc5b
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:31:12.430Z'
-    finished_at: '2026-12-31T19:31:19.379Z'
-    artifact_digest: 9a256b46488b1fa9785a761085696bdaf66667bd4fd56de1bbc1262f670ef10d
-    contract_hash: 9968583773316b2e732e9903df49d3237878d475376f3ee2202fce7ffd59fdcb
-    binding_hash: e0c6a87c2ee3c936418ec4afd6800171b13d8de637e4686d45e64315b908efbe
-    fingerprint: e67a1b60a44c2a9d0ab59f08a2acf298eba18a2efa3b0d9a553cbc0e8a3c2fc8
+    started_at: '2026-12-31T20:54:47.295Z'
+    finished_at: '2026-12-31T20:54:47.779Z'
+    artifact_digest: 0c72100affb48ccc73aea3b20595d82123d7fc539d3923cc8d70f2362edf4f6b
+    contract_hash: ae0a0722f6445f909d9b278d24d0e4daf401473d1ca6f281334527df55c6810b
+    binding_hash: cdb7bcb18bfd2f915b39fe2c6e170e889f7c40655061a3bc584c62e9800fa971
+    fingerprint: 375cd66dd287d82fa5b5eec5ba0de039f758b6de10a7ee950cea98fa8c41c8d4
     fingerprint_components:
-      contract: 9968583773316b2e732e9903df49d3237878d475376f3ee2202fce7ffd59fdcb
+      contract: ae0a0722f6445f909d9b278d24d0e4daf401473d1ca6f281334527df55c6810b
       integration: af87672080273366855cb4df145063c269d9f3126f8fdd25ceb7fb1373fea76d
       command: 299e4663ffa1f966e4081e6a5aed2b64cbe3a0e010b03f09d04d5616344a1346
       bindings: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -104,7 +104,7 @@ proof_receipts:
             - string
             - variable
       predicates:
-        parses_examples:
+        parses_as_node_type:
           symbol_id: SYM-proof-parses-examples
           arg_types:
             - node_type
@@ -190,7 +190,7 @@ proof_receipts:
             - args:
                 - variable
               value: true
-    certificate_digest: 9de45116db856e2008e1b8387eb38bcd4087cba8ac3f0ca38de221d9f7a6f01b
+    certificate_digest: 81d6561eab543a830f3b32f0377ae763505977bc49c9f1ec6316865789cd36a7
     claim_bindings:
       - claim_key: CLAIM-5AAC7CF048520C20
         requirement_id: REQ-AUTO-A16F3692FC411659
@@ -202,6 +202,6 @@ proof_receipts:
           members:
             - dict
             - dict_call
-          predicate: parses_examples
+          predicate: parses_as_node_type
 ---
 Rule certificate: `parsesExamples` parses every README example of a node type and checks the node it gives. Kibi calls it on every named node type of the generated parser and checks that it holds for `dict` and `dict_call`.

@@ -1,5 +1,5 @@
 ---
-title: highlights.scm captures comments, strings, numbers and variables
+title: highlights.scm captures every token type
 status: passing
 verification_scope: end_to_end
 verification_perspective: consumer
@@ -15,7 +15,7 @@ proof_contract:
     symbol_id: SYM-grammar-token-types
     export: TOKEN_TYPES
   proves:
-    - CLAIM-C4EB7C9AFF4E6A06
+    - CLAIM-DEB5D69FD84767AB
 origin:
   kind: agent
   recorded_at: '2026-10-30T23:32:35.219Z'
@@ -23,20 +23,20 @@ id: TEST-queries-highlights
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-83f6080590ff5d626606d912
+    receipt_id: PR-8e74c003401d780c29dcffb4
     test_id: TEST-queries-highlights
     scope: end_to_end
     outcome: passed
-    code_snapshot: cda56f4baebac1fe4c7a7013505789529b76a88025b2529af9c8ce8d8d505d5c
+    code_snapshot: f121732bc56acf55cbe581e9e729e4ec8758cd4d71e6c1cce39968be776eee40
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:31:12.430Z'
-    finished_at: '2026-12-31T19:31:19.379Z'
-    artifact_digest: 9a256b46488b1fa9785a761085696bdaf66667bd4fd56de1bbc1262f670ef10d
-    contract_hash: f6e484841b1fd0100a758109e78767272bfc5f253a7b5ae7740cea7bdbfc8d84
-    binding_hash: b14d2823bc298d4939f78423949b41693da7e1c7998f1562fd009faba58d62df
-    fingerprint: 9cf7431eacb031110c91d160eb55d009b531658b9bd1213a6acfca0a76029c83
+    started_at: '2026-12-31T20:53:44.160Z'
+    finished_at: '2026-12-31T20:53:55.058Z'
+    artifact_digest: bbf2b57e083e55fc874b4e618aa3104c936e6b53175a264d7f8f6a09821ae957
+    contract_hash: 890a6f35bd8d7cc83747b62fe7c3fcb40b4913c4f48c91736bd1cd7ae3986996
+    binding_hash: 2ddc0a330ef8d40e62b8c7e491651ad8ef9afa6a840191c3235bf59118257af7
+    fingerprint: 56187cebfa061cdd746538947083f2feeaa03292eb02ba5e4b29865975c69e81
     fingerprint_components:
-      contract: f6e484841b1fd0100a758109e78767272bfc5f253a7b5ae7740cea7bdbfc8d84
+      contract: 890a6f35bd8d7cc83747b62fe7c3fcb40b4913c4f48c91736bd1cd7ae3986996
       integration: af87672080273366855cb4df145063c269d9f3126f8fdd25ceb7fb1373fea76d
       command: 299e4663ffa1f966e4081e6a5aed2b64cbe3a0e010b03f09d04d5616344a1346
       bindings: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -107,8 +107,8 @@ proof_receipts:
           outcome: passed
     certificate_digest: a14f7e989698daf32eb0cc52d8e47d5a87ce46324c7708ac2e71b48610a8e374
     claim_bindings:
-      - claim_key: CLAIM-C4EB7C9AFF4E6A06
-        requirement_id: REQ-AUTO-0BCBA82BF5EB995A
+      - claim_key: CLAIM-DEB5D69FD84767AB
+        requirement_id: REQ-queries-highlights-token-captures
         fact_id: FACT-PROP-3B87F50E8377E1C2
         binding: derived
         scope: code
