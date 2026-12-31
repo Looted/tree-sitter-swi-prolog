@@ -1,5 +1,5 @@
 ---
-title: Lexical Parser
+title: Lexical syntax
 status: active
 text_ref: readme:README.md#L13
 tags:
@@ -10,8 +10,8 @@ tags:
   - lane:strict
   - fact:subject
 fact_kind: subject
-subject_key: lexical.parser
-canonical_key: lexical.parser
+subject_key: syntax.lexical
+canonical_key: syntax.lexical
 claim_key: CLAIM-3A543BE7F509CFD2
 claim_text: 'The parser must support Unicode atoms and variables, multi-line quoted text, % and /* */ comments, and a leading #! line.'
 origin:
@@ -20,5 +20,4 @@ origin:
 id: FACT-SUBJECT-FB61E975102EB124
 type: fact
 ---
-
-The lexical layer of the grammar (`grammar/lexical.js` and `src/scanner.c`): Unicode atoms and variables, multi-line quoted text, `%` line comments and `/* */` block comments, and a leading `#!` script line.
+The lexical layer of the grammar (`grammar/lexical.js`): Unicode atoms and variables, multi-line quoted text, `%` line comments and `/* */` block comments, and a leading `#!` script line. The clause terminator `.`, lexed by `src/scanner.c`, is the separate subject `lexical.clause_terminator`.

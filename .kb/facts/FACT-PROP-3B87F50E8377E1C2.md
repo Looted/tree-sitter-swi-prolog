@@ -4,8 +4,8 @@ status: active
 text_ref: mcp://kibi/model-requirement
 tags:
   - strict-modeling
-  - confidence:0.80
-  - confidence-band:medium
+  - confidence:0.95
+  - confidence-band:high
   - provenance:mcp-kibi-model-requirement
   - lane:strict
   - fact:property_value
@@ -28,8 +28,8 @@ value_set:
   - shebang
   - string
   - variable
-claim_key: CLAIM-C4EB7C9AFF4E6A06
-claim_text: queries/highlights.scm must provide syntax highlighting.
+claim_key: CLAIM-DEB5D69FD84767AB
+claim_text: 'queries/highlights.scm must give a highlight capture to every token type: atom, back_quoted_string, char_code, comment, end, float, integer, operator, rational, shebang, string and variable.'
 origin:
   kind: agent
   recorded_at: '2026-10-31T18:39:19.668Z'

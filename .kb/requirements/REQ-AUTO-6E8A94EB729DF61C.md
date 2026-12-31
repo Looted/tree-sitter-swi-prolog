@@ -31,12 +31,15 @@ origin:
   approved_by: Piotr
 id: REQ-AUTO-6E8A94EB729DF61C
 type: req
+firmness: firm
+approval_ref: 'Piotr, project thread 2026-12-31: "Approved" (approving the drafted firm-rule changes in kibi-quality/tree-sitter-swi-prolog-firm-rule-draft.md); item 11, reasons'
+rationale: So real SWI-Prolog code parses (reason proposed in the 2026-12-31 cleanup draft and approved by Piotr).
 ---
 A `.` followed by any other character must not end the clause.
 
 ## Context
 
-Piotr asked (2026-11-02) to prove everything about the project's own code that can honestly be proved. This is the other half of the clause terminator rule that src/scanner.c implements: a `.` inside a term, as in a dict call, `=..` or a float, must not end the clause. The other characters are not a finite list Kibi can range over, so the test checks every character of the Basic Multilingual Plane and a few beyond it, which makes this requirement tested rather than proved.
+So real SWI-Prolog code parses (reason proposed in the 2026-12-31 cleanup draft and approved by Piotr).
 
 ## Source
 

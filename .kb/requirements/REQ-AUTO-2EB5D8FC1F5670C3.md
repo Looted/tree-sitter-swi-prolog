@@ -32,6 +32,8 @@ firmness: firm
 required_evidence: asserted
 id: REQ-AUTO-2EB5D8FC1F5670C3
 type: req
+approval_ref: 'Piotr, project thread 2026-12-31: "Approved" (approving the drafted firm-rule changes in kibi-quality/tree-sitter-swi-prolog-firm-rule-draft.md); item 11, reasons'
+rationale: 'So the parser can run in the browser or other WebAssembly hosts: the README says "For the browser or other WebAssembly hosts, build the parser with npx tree-sitter build --wasm" (README.md#L50).'
 ---
 The parser must be buildable to WebAssembly and loadable with web-tree-sitter.
 
@@ -40,3 +42,7 @@ The parser must be buildable to WebAssembly and loadable with web-tree-sitter.
 > and load `tree-sitter-swi_prolog.wasm` with [`web-tree-sitter`](https://www.npmjs.com/package/web-tree-sitter).
 
 Source: tree-sitter-swi-prolog README - README.md#L56
+
+## Context
+
+So the parser can run in the browser or other WebAssembly hosts: the README says "For the browser or other WebAssembly hosts, build the parser with npx tree-sitter build --wasm" (README.md#L50).

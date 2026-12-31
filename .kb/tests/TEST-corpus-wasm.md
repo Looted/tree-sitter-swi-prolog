@@ -31,17 +31,17 @@ id: TEST-corpus-wasm
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-434cbc0797127c7021b950c7
+    receipt_id: PR-b5c561571e8a4c54303538ff
     test_id: TEST-corpus-wasm
     scope: end_to_end
     outcome: passed
-    code_snapshot: cda56f4baebac1fe4c7a7013505789529b76a88025b2529af9c8ce8d8d505d5c
+    code_snapshot: f121732bc56acf55cbe581e9e729e4ec8758cd4d71e6c1cce39968be776eee40
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:31:12.430Z'
-    finished_at: '2026-12-31T19:31:19.379Z'
-    artifact_digest: 9a256b46488b1fa9785a761085696bdaf66667bd4fd56de1bbc1262f670ef10d
+    started_at: '2026-12-31T20:53:44.160Z'
+    finished_at: '2026-12-31T20:53:55.058Z'
+    artifact_digest: bbf2b57e083e55fc874b4e618aa3104c936e6b53175a264d7f8f6a09821ae957
     contract_hash: 093203579ff0cf0c453254120ed21230364ef68e3aa63dd886424bb8f5d91abd
-    binding_hash: 79d22e299376a6891274f4a20b15c9686a57103aa77f694ff316ba2f1106181e
+    binding_hash: d78e99727e90d83ad80f1882a4853f3350698d30c640612a57bf881df0d7ac0c
     fingerprint: f19e2522e4c1df3fadd75367390af35305b673ce7a6001561e5c5adf60f6b801
     fingerprint_components:
       contract: 093203579ff0cf0c453254120ed21230364ef68e3aa63dd886424bb8f5d91abd

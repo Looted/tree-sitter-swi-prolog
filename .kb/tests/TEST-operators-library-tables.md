@@ -7,22 +7,34 @@ proof_contract:
   version: kibi.proof-contract.v1
   integration: unit
   success_policy: all_required_first_attempt
-  kind: rule
   required_proofs:
     - symbol_id: SYM-proof-operators-test
       target: default
+  kind: rule
   predicate_source:
     parses_as_operator:
       symbol_id: SYM-proof-parses-as-operator
       export: parsesAsOperator
       harness_for:
         - SYM-grammar-rules
+    parses_as_one_node:
+      symbol_id: SYM-proof-parses-as-one-node
+      export: parsesAsOneNode
+      harness_for:
+        - SYM-grammar-rules
   domains:
     operator:
       symbol_id: SYM-grammar-operator-names
       export: OPERATOR_NAMES
+    syntax_form:
+      symbol_id: SYM-proof-syntax-form-names
+      export: SYNTAX_FORM_NAMES
   proves:
-    - CLAIM-9A45385A4FD82753
+    - CLAIM-2B16E9EE07141FC7
+    - CLAIM-9D257C973A62A5F1
+    - CLAIM-3A015A5B8BC45956
+    - CLAIM-504E3A8F40D19457
+    - CLAIM-5B39AE30F452A57E
 origin:
   kind: agent
   recorded_at: '2026-10-30T23:25:32.069Z'
@@ -30,20 +42,20 @@ id: TEST-operators-library-tables
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-0162a37ff2cf1ac62139bb02
+    receipt_id: PR-c4fac7d65fb6e77e864d4f0b
     test_id: TEST-operators-library-tables
     scope: end_to_end
     outcome: passed
-    code_snapshot: cda56f4baebac1fe4c7a7013505789529b76a88025b2529af9c8ce8d8d505d5c
+    code_snapshot: 89e3c1bf1b8f96213ed550dcad360a990c90f5dc7794cf5345519e9d2d61cc5b
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:31:12.430Z'
-    finished_at: '2026-12-31T19:31:19.379Z'
-    artifact_digest: 9a256b46488b1fa9785a761085696bdaf66667bd4fd56de1bbc1262f670ef10d
-    contract_hash: 7a00acd7affcbf45fc64d38a63e2790260f6f068fcd35aba4386338b31a8b54b
-    binding_hash: 4ba624a38e0a243106dfbb2f53170d2be06b25c57eef4a474c66ccb18c975e64
-    fingerprint: 5e36c169c4dcd40c8030b4b7152b70fbf1f5aa3356358e30860edba66429bfd0
+    started_at: '2026-12-31T20:55:11.232Z'
+    finished_at: '2026-12-31T20:55:11.758Z'
+    artifact_digest: b2dd2cc597d140f943110fc5096b61a65d5053c6aec2d82a453788211f4c4c7e
+    contract_hash: cf3af51d5ca344561f684168de9f0239fb02eed1537cb07f1fb6bec41bdebabd
+    binding_hash: d39c6834c2bf45ccc4ae15ffd2e8a3409b0f13c92ea3907bb1ce1c4e964ee1a5
+    fingerprint: 4280c786aea7fdd0748e3cf93c89dab26a319c9173fe8d74927e865fa38b9326
     fingerprint_components:
-      contract: 7a00acd7affcbf45fc64d38a63e2790260f6f068fcd35aba4386338b31a8b54b
+      contract: cf3af51d5ca344561f684168de9f0239fb02eed1537cb07f1fb6bec41bdebabd
       integration: af87672080273366855cb4df145063c269d9f3126f8fdd25ceb7fb1373fea76d
       command: 299e4663ffa1f966e4081e6a5aed2b64cbe3a0e010b03f09d04d5616344a1346
       bindings: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -168,6 +180,25 @@ proof_receipts:
             - '@'
             - '#'
             - $
+        syntax_form:
+          symbol_id: SYM-proof-syntax-form-names
+          members:
+            - string
+            - back_quoted_string
+            - char_code
+            - radix_integer
+            - digit_groups
+            - rational
+            - special_float
+            - unicode_atom
+            - unicode_variable
+            - multi_line_quoted_atom
+            - multi_line_string
+            - line_comment
+            - block_comment
+            - shebang
+            - wasm_value
+            - index_term
       predicates:
         parses_as_operator:
           symbol_id: SYM-proof-parses-as-operator
@@ -450,25 +481,115 @@ proof_receipts:
             - args:
                 - $
               value: true
-    certificate_digest: 3721d7d2b61f9eecb1852c1b3a9941e2c193fde08dace4fecc4e8afe9265e2fa
+        parses_as_one_node:
+          symbol_id: SYM-proof-parses-as-one-node
+          arg_types:
+            - syntax_form
+          rows:
+            - args:
+                - string
+              value: true
+            - args:
+                - back_quoted_string
+              value: true
+            - args:
+                - char_code
+              value: true
+            - args:
+                - radix_integer
+              value: true
+            - args:
+                - digit_groups
+              value: true
+            - args:
+                - rational
+              value: true
+            - args:
+                - special_float
+              value: true
+            - args:
+                - unicode_atom
+              value: true
+            - args:
+                - unicode_variable
+              value: true
+            - args:
+                - multi_line_quoted_atom
+              value: true
+            - args:
+                - multi_line_string
+              value: true
+            - args:
+                - line_comment
+              value: true
+            - args:
+                - block_comment
+              value: true
+            - args:
+                - shebang
+              value: true
+            - args:
+                - wasm_value
+              value: true
+            - args:
+                - index_term
+              value: true
+    certificate_digest: c19e0a86f7349372e4eae163278ecb167191e024bcb81b7ac25fc437828d4faf
     claim_bindings:
-      - claim_key: CLAIM-9A45385A4FD82753
-        requirement_id: REQ-AUTO-CB9109F985E0A1B9
-        fact_id: FACT-PROP-597C0D6670DE3FD6
+      - claim_key: CLAIM-2B16E9EE07141FC7
+        requirement_id: REQ-operators-clpfd
+        fact_id: FACT-PROP-0CDD97DCD33A88E1
         binding: derived
         scope: harness
         obligation:
           kind: every_member
           members:
-            - '#'
             - '#='
             - ..
+            - in
+          predicate: parses_as_operator
+      - claim_key: CLAIM-9D257C973A62A5F1
+        requirement_id: REQ-operators-chr
+        fact_id: FACT-PROP-operators-chr
+        binding: derived
+        scope: harness
+        obligation:
+          kind: every_member
+          members:
             - <=>
             - '==>'
             - \
+          predicate: parses_as_operator
+      - claim_key: CLAIM-3A015A5B8BC45956
+        requirement_id: REQ-operators-rdf-db
+        fact_id: FACT-PROP-C60FD39803B987AB
+        binding: derived
+        scope: harness
+        obligation:
+          kind: every_member
+          members:
             - ^^
+          predicate: parses_as_operator
+      - claim_key: CLAIM-504E3A8F40D19457
+        requirement_id: REQ-syntax-wasm-forms
+        fact_id: FACT-PROP-F2DA726BBF020C49
+        binding: derived
+        scope: harness
+        obligation:
+          kind: every_member
+          members:
+            - index_term
+            - wasm_value
+          predicate: parses_as_one_node
+      - claim_key: CLAIM-5B39AE30F452A57E
+        requirement_id: REQ-operators-library-declarations
+        fact_id: FACT-PROP-79D88A7A751B43D1
+        binding: derived
+        scope: harness
+        obligation:
+          kind: every_member
+          members:
             - html_meta
-            - in
             - persistent
             - rdf_meta
             - record

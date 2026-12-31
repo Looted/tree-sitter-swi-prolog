@@ -1,5 +1,5 @@
 ---
-title: Literals Parser
+title: Literal syntax
 status: active
 text_ref: readme:README.md#L12
 tags:
@@ -10,8 +10,8 @@ tags:
   - lane:strict
   - fact:subject
 fact_kind: subject
-subject_key: literals.parser
-canonical_key: literals.parser
+subject_key: syntax.literals
+canonical_key: syntax.literals
 claim_key: CLAIM-AAE71208779D2969
 claim_text: The parser must support strings, back-quoted strings, 0'c character codes, radix integers, digit groups, rationals and special floats.
 origin:

@@ -9,7 +9,7 @@ import {
   failedCalls, ruleCertificate, writeCodeCertificate,
 } from '@getkibi/cli/proof-certificates';
 import { OPERATOR_NAMES } from '../../grammar/operators.js';
-import { parsesAsOperator } from './harness.js';
+import { SYNTAX_FORM_NAMES, parsesAsOneNode, parsesAsOperator } from './harness.js';
 
 const TESTS = [
   'TEST-operators-default-table',
@@ -18,19 +18,25 @@ const TESTS = [
 
 for (const testId of TESTS) {
   test(`${testId}: every operator in the table parses as an operator`, async () => {
-    const certificate = await ruleCertificate({
-      testId,
-      domains: {
-        operator: { symbolId: 'SYM-grammar-operator-names', members: OPERATOR_NAMES },
+    const domains = {
+      operator: { symbolId: 'SYM-grammar-operator-names', members: OPERATOR_NAMES },
+    };
+    const predicates = {
+      parses_as_operator: {
+        symbolId: 'SYM-proof-parses-as-operator',
+        argTypes: ['operator'],
+        decide: parsesAsOperator,
       },
-      predicates: {
-        parses_as_operator: {
-          symbolId: 'SYM-proof-parses-as-operator',
-          argTypes: ['operator'],
-          decide: parsesAsOperator,
-        },
-      },
-    });
+    };
+    // library(wasm) also has `#Value` and `Expr[Index]`, which are syntax
+    // forms rather than operators of the table.
+    if (testId === 'TEST-operators-library-tables') {
+      domains.syntax_form = { symbolId: 'SYM-proof-syntax-form-names', members: SYNTAX_FORM_NAMES };
+      predicates.parses_as_one_node = {
+        symbolId: 'SYM-proof-parses-as-one-node', argTypes: ['syntax_form'], decide: parsesAsOneNode,
+      };
+    }
+    const certificate = await ruleCertificate({ testId, domains, predicates });
     assert.deepEqual(failedCalls(certificate), []);
     const rejected = OPERATOR_NAMES.filter(op => !parsesAsOperator(op));
     assert.deepEqual(rejected, []);

@@ -76,3 +76,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ca4c5dbb2c9c
+  - type: executable_for
+    from: SYM-proof-parse
+    to: TEST-syntax-clause-fields
+    created_at: 2026-12-31T20:38:56.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ff008f595c5
+  - type: constrains
+    from: REQ-operators-clpfd
+    to: FACT-SUBJECT-C75DF47D46F826BC
+    created_at: 2026-12-31T20:50:29.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f010cf63ee57
+  - type: specified_by
+    from: REQ-operators-clpfd
+    to: SCEN-operators-library-tables
+    created_at: 2026-12-31T20:50:29.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aaaf293dbc6b
+  - type: supersedes
+    from: REQ-operators-clpfd
+    to: REQ-AUTO-CB9109F985E0A1B9
+    created_at: 2026-12-31T20:50:29.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-069ef8fe943f
+  - type: requires_property
+    from: REQ-operators-clpfd
+    to: FACT-PROP-0CDD97DCD33A88E1
+    created_at: 2026-12-31T20:51:19.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-198d3fdb8368

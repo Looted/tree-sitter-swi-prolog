@@ -1,11 +1,4 @@
 relationships:
-  - id: rel-753788f62193
-    type: implements
-    from: SYM-grammar-rules
-    to: REQ-AUTO-8BC043C7CC9A9876
-    created_at: "2026-10-30T23:25:19.713Z"
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
   - type: covered_by
     from: SYM-grammar-rules
     to: TEST-operators-default-table
@@ -13,13 +6,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a8d61245531c
-  - type: implements
-    from: SYM-grammar-rules
-    to: REQ-AUTO-CB9109F985E0A1B9
-    created_at: 2026-10-30T23:25:32.970Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0e38e26b3948
   - type: covered_by
     from: SYM-grammar-rules
     to: TEST-operators-library-tables
@@ -41,13 +27,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c284d1eef43a
-  - type: implements
-    from: SYM-grammar-rules
-    to: REQ-AUTO-2A03F61D571A151C
-    created_at: 2026-10-30T23:31:55.114Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6cc0efddf272
   - type: covered_by
     from: SYM-grammar-rules
     to: TEST-syntax-literals
@@ -55,13 +34,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6bfba0bf5b9
-  - type: implements
-    from: SYM-grammar-rules
-    to: REQ-AUTO-C460B818EDA9A21D
-    created_at: 2026-10-30T23:32:03.163Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5033985cde88
   - type: covered_by
     from: SYM-grammar-rules
     to: TEST-syntax-lexical
@@ -69,13 +41,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b5e37266a15
-  - type: implements
-    from: SYM-grammar-rules
-    to: REQ-AUTO-EF2C5E65EAED7FE7
-    created_at: 2026-10-30T23:32:11.453Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b1a368b72b23
   - type: covered_by
     from: SYM-grammar-rules
     to: TEST-syntax-tree-shape
@@ -132,13 +97,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6a55b9ab7b06
-  - type: implements
-    from: SYM-grammar-rules
-    to: REQ-AUTO-54C43C681D60ACFD
-    created_at: 2026-10-30T23:33:00.328Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1d79db861091
   - type: covered_by
     from: SYM-grammar-rules
     to: TEST-corpus-real-prolog
@@ -160,13 +118,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1a46ce3905ee
-  - type: implements
-    from: SYM-grammar-rules
-    to: REQ-AUTO-575A7DACDE738B4E
-    created_at: 2026-11-02T12:19:30.787Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-16035f9c62db
   - type: covered_by
     from: SYM-grammar-rules
     to: TEST-syntax-unknown-prefix-postfix
@@ -202,3 +153,192 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c902d06dd5f9
+  - type: covered_by
+    from: SYM-grammar-rules
+    to: TEST-syntax-clause-fields
+    created_at: 2026-12-31T20:38:57.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a03963d1f67d
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-unknown-operator-error-in-clause
+    created_at: 2026-12-31T20:40:30.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b5885239deb
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-unknown-operator-recovery
+    created_at: 2026-12-31T20:40:40.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dc1982e7bb9
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-top-level-terms
+    created_at: 2026-12-31T20:43:02.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb8bb4597739
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-clause-fields
+    created_at: 2026-12-31T20:43:12.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10b254eac132
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-string-literal
+    created_at: 2026-12-31T20:46:41.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b86c86f52dab
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-back-quoted-string
+    created_at: 2026-12-31T20:46:57.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c6e3015c39c
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-char-code
+    created_at: 2026-12-31T20:47:00.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-929da843ab47
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-radix-integer
+    created_at: 2026-12-31T20:47:04.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e212a4c4070c
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-digit-groups
+    created_at: 2026-12-31T20:47:09.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bfb7e0ae7c2
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-rational
+    created_at: 2026-12-31T20:47:13.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d2c9aea060a
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-special-float
+    created_at: 2026-12-31T20:47:17.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7c35b230a7e
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-unicode-names
+    created_at: 2026-12-31T20:48:34.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d54835d1beb8
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-multi-line-quotes
+    created_at: 2026-12-31T20:48:45.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02617f2412d2
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-comments
+    created_at: 2026-12-31T20:48:49.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a3ff8717d5b
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-shebang
+    created_at: 2026-12-31T20:48:53.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99d169fb316c
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-operators-default-infix
+    created_at: 2026-12-31T20:49:35.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13a22303baf2
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-operators-declaration-prefixes
+    created_at: 2026-12-31T20:49:46.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3531d51cdcb2
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-operators-clpfd
+    created_at: 2026-12-31T20:50:29.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7aaa8f6792c
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-operators-chr
+    created_at: 2026-12-31T20:50:41.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfc73308bb80
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-operators-rdf-db
+    created_at: 2026-12-31T20:50:51.253Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b83f842ac344
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-syntax-wasm-forms
+    created_at: 2026-12-31T20:50:58.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-015ec109cf52
+  - type: supersedes
+    from: REQ-operators-library-declarations
+    to: REQ-AUTO-CB9109F985E0A1B9
+    created_at: 2026-12-31T20:51:04.350Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba4cd7a37252
+  - type: constrains
+    from: REQ-operators-library-declarations
+    to: FACT-SUBJECT-C75DF47D46F826BC
+    created_at: 2026-12-31T20:51:04.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5a5090f53a9
+  - type: specified_by
+    from: REQ-operators-library-declarations
+    to: SCEN-operators-library-tables
+    created_at: 2026-12-31T20:51:04.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed9fb0bf93f7
+  - type: implements
+    from: SYM-grammar-rules
+    to: REQ-operators-library-declarations
+    created_at: 2026-12-31T20:51:05.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea9890672984
+  - type: requires_property
+    from: REQ-operators-library-declarations
+    to: FACT-PROP-79D88A7A751B43D1
+    created_at: 2026-12-31T20:51:31.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb7943891aae

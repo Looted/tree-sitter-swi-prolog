@@ -32,6 +32,8 @@ firmness: firm
 required_evidence: asserted
 id: REQ-AUTO-D9317CC01F8900DD
 type: req
+approval_ref: 'Piotr, project thread 2026-12-31: "Approved" (approving the drafted firm-rule changes in kibi-quality/tree-sitter-swi-prolog-firm-rule-draft.md); item 11, reasons'
+rationale: So releases are reproducible and the changelog is complete (reason proposed in the 2026-12-31 cleanup draft and approved by Piotr).
 ---
 A pull request with a user-visible change must add a changeset.
 
@@ -40,3 +42,7 @@ A pull request with a user-visible change must add a changeset.
 > 1. A pull request with a user-visible change adds a changeset: run `npx changeset`, pick the bump and describe the change for users.
 
 Source: tree-sitter-swi-prolog README - README.md#L77
+
+## Context
+
+So releases are reproducible and the changelog is complete (reason proposed in the 2026-12-31 cleanup draft and approved by Piotr).

@@ -1,11 +1,4 @@
 relationships:
-  - id: rel-f3063f805d14
-    type: implements
-    from: SYM-queries-tag-kinds-reader
-    to: REQ-AUTO-B3E92EA9ED11C179
-    created_at: "2026-12-25T01:19:51.786Z"
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
   - type: covered_by
     from: SYM-queries-tag-kinds-reader
     to: TEST-queries-tags
@@ -13,3 +6,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af3652ae313a
+  - type: implements
+    from: SYM-queries-tag-kinds-reader
+    to: REQ-tags-predicate-definitions
+    created_at: 2026-12-31T20:44:48.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01a49e52c253
+  - type: implements
+    from: SYM-queries-tag-kinds-reader
+    to: REQ-tags-module-declarations
+    created_at: 2026-12-31T20:44:58.514Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a73acec6936
+  - type: implements
+    from: SYM-queries-tag-kinds-reader
+    to: REQ-tags-calls
+    created_at: 2026-12-31T20:45:05.100Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1b771e1006a
+  - type: constrains
+    from: REQ-operators-default-infix
+    to: FACT-SUBJECT-C75DF47D46F826BC
+    created_at: 2026-12-31T20:49:35.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f63ac5ce941
+  - type: specified_by
+    from: REQ-operators-default-infix
+    to: SCEN-operators-default-table
+    created_at: 2026-12-31T20:49:35.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-997e3c3168dd
+  - type: supersedes
+    from: REQ-operators-default-infix
+    to: REQ-AUTO-8BC043C7CC9A9876
+    created_at: 2026-12-31T20:49:35.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-561b83228777
+  - type: requires_property
+    from: REQ-operators-default-infix
+    to: FACT-PROP-5A5DD13C113DFBF1
+    created_at: 2026-12-31T20:49:58.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a24c744cc040

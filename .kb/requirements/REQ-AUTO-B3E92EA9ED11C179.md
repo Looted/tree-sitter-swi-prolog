@@ -1,13 +1,14 @@
 ---
 title: queries/tags.scm must tag predicate definitions, including module-qualified heads and single-sided-unification heads with guards, module declarations, and calls.
-status: open
+status: closed
 text_ref: readme:README.md#L45
 tags:
-  - strict-modeling
-  - confidence:0.90
   - confidence-band:high
-  - provenance:readme-readme-md-l44
+  - confidence:0.90
+  - historical-status:superseded
   - lane:strict
+  - provenance:readme-readme-md-l44
+  - strict-modeling
 semantic_text: queries/tags.scm must tag predicate definitions, including module-qualified heads and single-sided-unification heads with guards, module declarations, and calls.
 logic_claims:
   - CLAIM-D3E32A226B88EAF2

@@ -1,5 +1,5 @@
 ---
-title: Bindings Parser
+title: WebAssembly build
 status: active
 text_ref: readme:README.md#L56
 tags:
@@ -10,8 +10,8 @@ tags:
   - lane:strict
   - fact:subject
 fact_kind: subject
-subject_key: bindings.parser
-canonical_key: bindings.parser
+subject_key: build.wasm
+canonical_key: build.wasm
 claim_key: CLAIM-2346716B42273929
 claim_text: The parser must be buildable to WebAssembly and loadable with web-tree-sitter.
 origin:

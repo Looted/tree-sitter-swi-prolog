@@ -1,5 +1,5 @@
 ---
-title: Coverage Ci
+title: CI corpus gate
 status: active
 text_ref: readme:README.md#L30
 tags:
@@ -10,8 +10,8 @@ tags:
   - lane:strict
   - fact:subject
 fact_kind: subject
-subject_key: coverage.ci
-canonical_key: coverage.ci
+subject_key: ci.corpus_gate
+canonical_key: ci.corpus_gate
 claim_key: CLAIM-AA6721CEB10806BB
 claim_text: CI must fail if fewer than 99.5% of top-level terms in SWI-Prolog's own boot/ and library/ sources parse without errors.
 origin:

@@ -1,0 +1,22 @@
+relationships:
+  - id: rel-985c3dac1024
+    type: implements
+    from: SYM-proof-unknown-operator-samples
+    to: REQ-unknown-operator-error-in-clause
+    created_at: "2026-12-31T20:40:37.214Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: covered_by
+    from: SYM-proof-unknown-operator-samples
+    to: TEST-syntax-unknown-prefix-postfix
+    created_at: 2026-12-31T20:42:14.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2c93f4ae220
+  - type: implements
+    from: SYM-proof-unknown-operator-samples
+    to: REQ-unknown-operator-recovery
+    created_at: 2026-12-31T20:42:18.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a993e6319e6

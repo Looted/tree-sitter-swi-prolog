@@ -31,12 +31,15 @@ origin:
   approved_by: Piotr
 id: REQ-AUTO-86BD3B0BF0F0C58F
 type: req
+firmness: firm
+approval_ref: 'Piotr, project thread 2026-12-31: "Approved" (approving the drafted firm-rule changes in kibi-quality/tree-sitter-swi-prolog-firm-rule-draft.md); item 11, reasons'
+rationale: So real SWI-Prolog code parses (reason proposed in the 2026-12-31 cleanup draft and approved by Piotr).
 ---
 A `.` followed by layout (any Unicode white space character), a `%` comment or the end of the input must end the clause.
 
 ## Context
 
-Piotr asked (2026-11-02) to prove everything about the project's own code that can honestly be proved. src/scanner.c had no requirement of its own: its one job is to lex the clause terminator, so this requirement states it. Writing it down found that a `.` before a Unicode white space character such as a no-break space did not end the clause, and that such characters were not skipped as layout; both were fixed with it.
+So real SWI-Prolog code parses (reason proposed in the 2026-12-31 cleanup draft and approved by Piotr).
 
 ## Source
 

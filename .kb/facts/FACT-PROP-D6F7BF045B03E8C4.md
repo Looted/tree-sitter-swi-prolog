@@ -4,8 +4,8 @@ status: active
 text_ref: mcp://kibi/model-requirement
 tags:
   - strict-modeling
-  - confidence:0.80
-  - confidence-band:medium
+  - confidence:0.95
+  - confidence-band:high
   - provenance:mcp-kibi-model-requirement
   - lane:strict
   - fact:property_value
@@ -19,8 +19,8 @@ value_set:
   - clause
   - directive
   - query
-claim_key: CLAIM-AD1DB6E52F6BEADE
-claim_text: Every top-level term must be a clause with head, neck and body fields, a directive or a query.
+claim_key: CLAIM-9A062D1E05238E80
+claim_text: Every top-level term must be a `clause`, a `directive` or a `query` node.
 origin:
   kind: agent
   recorded_at: '2026-10-31T18:39:12.013Z'

@@ -8,8 +8,8 @@ relationships:
     source: mcp://kibi/upsert
   - type: validates
     from: TEST-corpus-real-prolog
-    to: REQ-AUTO-54C43C681D60ACFD
-    created_at: 2026-10-30T23:32:59.432Z
+    to: REQ-AUTO-068378E78CCF8A38
+    created_at: 2026-12-31T20:28:14.865Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-11efbe677037
+    id: rel-872f3d5e474e

@@ -1,18 +1,4 @@
 relationships:
-  - id: rel-32984fd133c5
-    type: implements
-    from: SYM-grammar-infix-low
-    to: REQ-AUTO-8BC043C7CC9A9876
-    created_at: "2026-10-30T23:36:48.674Z"
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-  - type: implements
-    from: SYM-grammar-infix-low
-    to: REQ-AUTO-CB9109F985E0A1B9
-    created_at: 2026-10-30T23:36:48.675Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e68ff997a6c9
   - type: covered_by
     from: SYM-grammar-infix-low
     to: TEST-operators-default-table
@@ -27,3 +13,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-083c007bff70
+  - type: implements
+    from: SYM-grammar-infix-low
+    to: REQ-operators-default-infix
+    created_at: 2026-12-31T20:49:35.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9618ddea8399
+  - type: implements
+    from: SYM-grammar-infix-low
+    to: REQ-operators-clpfd
+    created_at: 2026-12-31T20:50:29.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-deb1f93b804a
+  - type: implements
+    from: SYM-grammar-infix-low
+    to: REQ-operators-rdf-db
+    created_at: 2026-12-31T20:50:55.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e14a3c0053a8

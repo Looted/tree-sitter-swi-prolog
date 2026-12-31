@@ -1,0 +1,15 @@
+relationships:
+  - id: rel-2c1223d3f1cf
+    type: implements
+    from: SYM-proof-recovers-at-next-clause
+    to: REQ-unknown-operator-recovery
+    created_at: "2026-12-31T20:41:42.088Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: covered_by
+    from: SYM-proof-recovers-at-next-clause
+    to: TEST-syntax-unknown-prefix-postfix
+    created_at: 2026-12-31T20:42:12.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b122b735472c

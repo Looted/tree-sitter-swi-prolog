@@ -1,0 +1,29 @@
+relationships:
+  - id: rel-b2ed223fdb11
+    type: supersedes
+    from: REQ-syntax-digit-groups
+    to: REQ-AUTO-2A03F61D571A151C
+    created_at: "2026-12-31T20:47:07.897Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: constrains
+    from: REQ-syntax-digit-groups
+    to: FACT-SUBJECT-74620ED0F897CECA
+    created_at: 2026-12-31T20:47:07.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce1e77ab5ba8
+  - type: specified_by
+    from: REQ-syntax-digit-groups
+    to: SCEN-syntax-literals
+    created_at: 2026-12-31T20:47:07.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b97f2d3042a0
+  - type: requires_property
+    from: REQ-syntax-digit-groups
+    to: FACT-PROP-186C29C49361E3E5
+    created_at: 2026-12-31T20:47:40.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f0c8570e9bf

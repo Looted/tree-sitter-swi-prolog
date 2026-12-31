@@ -1,11 +1,4 @@
 relationships:
-  - id: rel-6bbba774f5d5
-    type: implements
-    from: SYM-queries-tags
-    to: REQ-AUTO-B3E92EA9ED11C179
-    created_at: "2026-10-30T23:32:44.309Z"
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
   - type: covered_by
     from: SYM-queries-tags
     to: TEST-queries-tags
@@ -13,3 +6,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82f0028ff558
+  - type: implements
+    from: SYM-queries-tags
+    to: REQ-tags-predicate-definitions
+    created_at: 2026-12-31T20:44:48.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e872ec3fd68
+  - type: implements
+    from: SYM-queries-tags
+    to: REQ-tags-module-declarations
+    created_at: 2026-12-31T20:44:59.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9861ffbd837f
+  - type: implements
+    from: SYM-queries-tags
+    to: REQ-tags-calls
+    created_at: 2026-12-31T20:45:06.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed948d035fb1

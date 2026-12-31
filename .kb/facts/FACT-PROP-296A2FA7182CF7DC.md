@@ -1,5 +1,5 @@
 ---
-title: Corpus Job Runs includes git clone https://github.com/SWI-Prolog/swipl-devel examples/swipl-devel --depth=1 --filter=blob:none, node scripts/check-corpus.mjs --min 0.995 examples/swipl-devel/boot examples/swipl-devel/library
+title: CI corpus gate command clones swipl-devel and runs check-corpus at 0.995
 status: active
 text_ref: mcp://kibi/model-requirement
 tags:
@@ -10,9 +10,9 @@ tags:
   - lane:strict
   - fact:property_value
 fact_kind: property_value
-subject_key: coverage.ci
-property_key: corpus_job_runs
-canonical_key: mcp-kibi-model-requirement:coverage.ci:corpus_job_runs:includes:git_clone_https_github.com_swi-prolog_swipl-devel_examples_swipl-devel_--depth_1_--filter_blob_none_node_scripts_check-corpus.mjs_--min_0.995_examples_swipl-devel_boot_examples_swipl-devel_library
+subject_key: ci.corpus_gate
+property_key: corpus_gate_command
+canonical_key: mcp-kibi-model-requirement:ci.corpus_gate:corpus_gate_command:includes:git_clone_https_github.com_swi-prolog_swipl-devel_examples_swipl-devel_--depth_1_--filter_blob_none_node_scripts_check-corpus.mjs_--min_0.995_examples_swipl-devel_boot_examples_swipl-devel_library
 operator: includes
 value_type: set
 value_set:

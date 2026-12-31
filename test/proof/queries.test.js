@@ -7,11 +7,11 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import Parser from 'tree-sitter';
 import {
-  exhaustiveCertificate, failedMembers, writeCodeCertificate,
+  exhaustiveCertificate, failedCalls, failedMembers, ruleCertificate, writeCodeCertificate,
 } from '@getkibi/cli/proof-certificates';
 import { TOKEN_TYPES, TOP_LEVEL_TERM_TYPES } from '../../grammar/node-types.js';
 import { TAG_KINDS } from '../../queries/tags.js';
-import { language, parse } from './harness.js';
+import { TAG_SOURCE, language, parse, tagsExpectedNames, tagsOf } from './harness.js';
 
 const query = name =>
   new Parser.Query(language, readFileSync(new URL(`../../queries/${name}.scm`, import.meta.url), 'utf8'));
@@ -40,7 +40,7 @@ function captured(queryName, name, source = SOURCE) {
     .map(c => c.node.text);
 }
 
-test('TEST-queries-highlights: highlights.scm captures comments, strings, numbers and variables', async () => {
+test('TEST-queries-highlights: highlights.scm captures every token type', async () => {
   assert.deepEqual(captured('highlights', 'comment'), ['% Area of a shape.']);
   assert.deepEqual(captured('highlights', 'string'), ['"bigger"']);
   assert.ok(captured('highlights', 'number').includes('4'));
@@ -61,11 +61,8 @@ test('TEST-queries-highlights: highlights.scm captures comments, strings, number
 });
 
 test('TEST-queries-tags: tags.scm tags definitions, modules and calls', async () => {
-  const tags = query('tags').matches(parse(SOURCE).rootNode).map(m => {
-    const kind = m.captures.find(c => c.name.startsWith('definition.') || c.name.startsWith('reference.'));
-    const name = m.captures.find(c => c.name === 'name');
-    return `${kind.name} ${name.node.text}`;
-  });
+  assert.equal(TAG_SOURCE, SOURCE);
+  const tags = tagsOf();
   for (const tag of [
     'definition.module shapes',
     'definition.function area',
@@ -77,21 +74,22 @@ test('TEST-queries-tags: tags.scm tags definitions, modules and calls', async ()
     assert.ok(tags.includes(tag), `${tag} in ${tags.join(', ')}`);
   }
 
-  // Every kind of tag tags.scm declares, with the README's cases for each:
-  // plain, module-qualified and guarded single-sided-unification heads,
-  // module declarations and calls.
-  await certifyEvery('TEST-queries-tags', 'SYM-queries-tag-kinds', TAG_KINDS, kind => {
-    const expected = TAG_EXPECTATIONS[kind];
-    assert.ok(expected, `no expectation for tag kind ${kind}`);
-    for (const name of expected) assert.ok(tags.includes(`${kind} ${name}`), `${kind} ${name}`);
+  // Rule certificate over every kind of tag tags.scm declares: Kibi calls
+  // tagsExpectedNames on each, with the README's cases for each kind (plain,
+  // module-qualified and guarded single-sided-unification heads, module
+  // declarations and calls).
+  const certificate = await ruleCertificate({
+    testId: 'TEST-queries-tags',
+    domains: { tag_kind: { symbolId: 'SYM-queries-tag-kinds', members: TAG_KINDS } },
+    predicates: {
+      tags_expected_names: {
+        symbolId: 'SYM-proof-tags-expected-names', argTypes: ['tag_kind'], decide: tagsExpectedNames,
+      },
+    },
   });
+  assert.deepEqual(failedCalls(certificate), []);
+  writeCodeCertificate(certificate);
 });
-
-const TAG_EXPECTATIONS = {
-  'definition.function': ['area', 'perimeter', 'grow', 'unit'],
-  'definition.module': ['shapes'],
-  'reference.call': ['square'],
-};
 
 test('TEST-queries-locals: locals.scm scopes variables to their clause, directive or query', async () => {
   const source = 'p(X) :- q(X).\nr(X).\n:- s(Y).\n?- t(Z).';

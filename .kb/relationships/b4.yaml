@@ -1,0 +1,29 @@
+relationships:
+  - id: rel-a5531fb8a9b5
+    type: implements
+    from: SYM-proof-tag-source
+    to: REQ-tags-predicate-definitions
+    created_at: "2026-12-31T20:57:08.547Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: implements
+    from: SYM-proof-tag-source
+    to: REQ-tags-module-declarations
+    created_at: 2026-12-31T20:57:08.548Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d6905971d85
+  - type: implements
+    from: SYM-proof-tag-source
+    to: REQ-tags-calls
+    created_at: 2026-12-31T20:57:08.552Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7ae166efd78
+  - type: covered_by
+    from: SYM-proof-tag-source
+    to: TEST-queries-tags
+    created_at: 2026-12-31T20:57:08.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9eeda5066a79

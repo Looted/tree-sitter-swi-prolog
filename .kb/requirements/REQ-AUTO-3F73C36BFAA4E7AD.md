@@ -32,6 +32,8 @@ firmness: firm
 required_evidence: asserted
 id: REQ-AUTO-3F73C36BFAA4E7AD
 type: req
+approval_ref: 'Piotr, project thread 2026-12-31: "Approved" (approving the drafted firm-rule changes in kibi-quality/tree-sitter-swi-prolog-firm-rule-draft.md); item 11, reasons'
+rationale: So real SWI-Prolog code parses (reason proposed in the 2026-12-31 cleanup draft and approved by Piotr).
 ---
 An unknown infix operator between two operands must be read as an infix operator at priority 700, so the clause still parses.
 
@@ -40,3 +42,7 @@ An unknown infix operator between two operands must be read as an infix operator
 > an unknown infix operator between two operands, symbolic or alphanumeric (for example `X ===> Y` or `X cis Y`), is read as an infix operator at priority 700, so the clause still parses, with the grouping that priority gives
 
 Source: tree-sitter-swi-prolog README - README.md#L36
+
+## Context
+
+So real SWI-Prolog code parses (reason proposed in the 2026-12-31 cleanup draft and approved by Piotr).

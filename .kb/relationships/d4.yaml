@@ -20,3 +20,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f06c76405a00
+  - type: supersedes
+    from: REQ-AUTO-068378E78CCF8A38
+    to: REQ-AUTO-54C43C681D60ACFD
+    created_at: 2026-12-31T20:27:19.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c144ed0a75d
+  - type: specified_by
+    from: REQ-AUTO-068378E78CCF8A38
+    to: SCEN-corpus-real-prolog
+    created_at: 2026-12-31T20:28:29.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc054dd98378

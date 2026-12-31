@@ -15,7 +15,7 @@ proof_contract:
     symbol_id: SYM-grammar-top-level-term-types
     export: TOP_LEVEL_TERM_TYPES
   proves:
-    - CLAIM-AD1DB6E52F6BEADE
+    - CLAIM-9A062D1E05238E80
 origin:
   kind: agent
   recorded_at: '2026-10-30T23:32:10.523Z'
@@ -23,20 +23,20 @@ id: TEST-syntax-tree-shape
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-067526ca79cb04c8c3e6db56
+    receipt_id: PR-10bc461f78f680b079b40227
     test_id: TEST-syntax-tree-shape
     scope: end_to_end
     outcome: passed
-    code_snapshot: cda56f4baebac1fe4c7a7013505789529b76a88025b2529af9c8ce8d8d505d5c
+    code_snapshot: f121732bc56acf55cbe581e9e729e4ec8758cd4d71e6c1cce39968be776eee40
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:31:12.430Z'
-    finished_at: '2026-12-31T19:31:19.379Z'
-    artifact_digest: 9a256b46488b1fa9785a761085696bdaf66667bd4fd56de1bbc1262f670ef10d
-    contract_hash: 6deb1afbeae1e1daec6d0448d0bcf75693fd662e4dc6bc725cfeb02e50071fce
-    binding_hash: df7301aa1fdf4bd7468e95ad7148a03a1dde89aa39c4e1e27c4ce1ac6234deb5
-    fingerprint: 5f02d06e70980b16a2c31f9b059ae5ee397d68f0b2870954ae60d378b244c0dc
+    started_at: '2026-12-31T20:53:44.160Z'
+    finished_at: '2026-12-31T20:53:55.058Z'
+    artifact_digest: bbf2b57e083e55fc874b4e618aa3104c936e6b53175a264d7f8f6a09821ae957
+    contract_hash: fdbd9f09269656f3597feeee74374c74f903eb7e8fd80c690836355868bbb1c7
+    binding_hash: 1547271ec9dceae0feb88921b5ac55b27f2fe8a0ddb0a918cb3830e9e8bafe37
+    fingerprint: 4f311aebec5fec80c60d8c2a6474885396511a68ffaaf5f0448da770b2a44cd9
     fingerprint_components:
-      contract: 6deb1afbeae1e1daec6d0448d0bcf75693fd662e4dc6bc725cfeb02e50071fce
+      contract: fdbd9f09269656f3597feeee74374c74f903eb7e8fd80c690836355868bbb1c7
       integration: af87672080273366855cb4df145063c269d9f3126f8fdd25ceb7fb1373fea76d
       command: 299e4663ffa1f966e4081e6a5aed2b64cbe3a0e010b03f09d04d5616344a1346
       bindings: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -80,8 +80,8 @@ proof_receipts:
           outcome: passed
     certificate_digest: 0dc5cc29f6bdbf2551025912e453f098a658522d75f3b92ced1b6bd043551221
     claim_bindings:
-      - claim_key: CLAIM-AD1DB6E52F6BEADE
-        requirement_id: REQ-AUTO-EF2C5E65EAED7FE7
+      - claim_key: CLAIM-9A062D1E05238E80
+        requirement_id: REQ-syntax-top-level-terms
         fact_id: FACT-PROP-D6F7BF045B03E8C4
         binding: derived
         scope: code

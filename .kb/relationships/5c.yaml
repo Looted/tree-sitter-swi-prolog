@@ -1,0 +1,29 @@
+relationships:
+  - id: rel-358163c3b6d6
+    type: implements
+    from: SYM-proof-syntax-form-names
+    to: REQ-syntax-string-literal
+    created_at: "2026-12-31T20:46:52.383Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: covered_by
+    from: SYM-proof-syntax-form-names
+    to: TEST-syntax-literals
+    created_at: 2026-12-31T20:47:51.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6afec9b0aef8
+  - type: covered_by
+    from: SYM-proof-syntax-form-names
+    to: TEST-syntax-lexical
+    created_at: 2026-12-31T20:54:24.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c45895091a74
+  - type: covered_by
+    from: SYM-proof-syntax-form-names
+    to: TEST-operators-library-tables
+    created_at: 2026-12-31T20:54:28.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c967a81f55ef

@@ -20,3 +20,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-60b05dc201ac
+  - type: constrains
+    from: REQ-syntax-string-literal
+    to: FACT-SUBJECT-74620ED0F897CECA
+    created_at: 2026-12-31T20:46:41.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8dc6b9933eb0
+  - type: specified_by
+    from: REQ-syntax-string-literal
+    to: SCEN-syntax-literals
+    created_at: 2026-12-31T20:46:41.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57aecf0a5c7f
+  - type: supersedes
+    from: REQ-syntax-string-literal
+    to: REQ-AUTO-2A03F61D571A151C
+    created_at: 2026-12-31T20:46:41.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e11d8024aa2a
+  - type: requires_property
+    from: REQ-syntax-string-literal
+    to: FACT-PROP-42FD7466CEDBE4B7
+    created_at: 2026-12-31T20:47:29.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b356bf4fa85

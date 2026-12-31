@@ -1,0 +1,15 @@
+relationships:
+  - id: rel-61a3e4ec0e31
+    type: implements
+    from: SYM-proof-clause-kinds
+    to: REQ-syntax-clause-fields
+    created_at: "2026-12-31T20:43:16.703Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: covered_by
+    from: SYM-proof-clause-kinds
+    to: TEST-syntax-clause-fields
+    created_at: 2026-12-31T20:44:10.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e2e8f6b4ad3

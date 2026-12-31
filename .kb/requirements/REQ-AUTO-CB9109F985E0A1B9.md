@@ -1,13 +1,14 @@
 ---
 title: The parser must support operators from library(clpfd), library(chr), library(semweb/rdf_db) and library(wasm), and the rdf_meta, persistent, record and html_meta declarations.
-status: open
+status: closed
 text_ref: readme:README.md#L10
 tags:
-  - strict-modeling
-  - confidence:0.90
   - confidence-band:high
-  - provenance:readme-readme-md-l10
+  - confidence:0.90
+  - historical-status:superseded
   - lane:strict
+  - provenance:readme-readme-md-l10
+  - strict-modeling
 semantic_text: The parser must support operators from library(clpfd), library(chr), library(semweb/rdf_db) and library(wasm), and the rdf_meta, persistent, record and html_meta declarations.
 logic_claims:
   - CLAIM-9A45385A4FD82753

@@ -10,8 +10,9 @@ import {
 import { NAMED_NODE_TYPES, NODE_TYPES, TOP_LEVEL_TERM_TYPES } from '../../grammar/node-types.js';
 import { UNKNOWN_INFIX_KINDS } from '../../grammar/operators.js';
 import {
-  UNKNOWN_OPERATOR_POSITIONS, negatesAsPrefixMinus, parse, parsesExamples,
-  readsAsUnknownInfix, recoversFromUnknownOperator,
+  CLAUSE_KINDS, SYNTAX_FORM_NAMES, UNKNOWN_OPERATOR_POSITIONS, errorStaysInClause,
+  hasClauseFields, negatesAsPrefixMinus, parse, parsesAsOneNode, parsesExamples,
+  readsAsUnknownInfix, recoversAtNextClause,
 } from './harness.js';
 
 function* descendants(node) {
@@ -29,6 +30,23 @@ async function certifyNodeTypes(testId, predicate, symbolId, decide) {
     testId,
     domains: { node_type: { symbolId: 'SYM-grammar-named-node-types', members: NAMED_NODE_TYPES } },
     predicates: { [predicate]: { symbolId, argTypes: ['node_type'], decide } },
+  });
+  assert.deepEqual(failedCalls(certificate), []);
+  writeCodeCertificate(certificate);
+}
+
+// A rule certificate over the README's syntax forms (SYNTAX_FORMS in
+// harness.js): Kibi calls parsesAsOneNode on every form and checks each
+// requirement's set fact (the forms it names) against what it decides.
+async function certifySyntaxForms(testId) {
+  const certificate = await ruleCertificate({
+    testId,
+    domains: { syntax_form: { symbolId: 'SYM-proof-syntax-form-names', members: SYNTAX_FORM_NAMES } },
+    predicates: {
+      parses_as_one_node: {
+        symbolId: 'SYM-proof-parses-as-one-node', argTypes: ['syntax_form'], decide: parsesAsOneNode,
+      },
+    },
   });
   assert.deepEqual(failedCalls(certificate), []);
   writeCodeCertificate(certificate);
@@ -67,7 +85,7 @@ test('TEST-syntax-dicts: dicts and functional notation on dicts parse', async ()
   assert.equal(put.childForFieldName('function').type, 'compound_term');
 
   for (const type of ['dict', 'dict_call']) assert.ok(parsesExamples(type), type);
-  await certifyNodeTypes('TEST-syntax-dicts', 'parses_examples', 'SYM-proof-parses-examples', parsesExamples);
+  await certifyNodeTypes('TEST-syntax-dicts', 'parses_as_node_type', 'SYM-proof-parses-examples', parsesExamples);
 });
 
 test('TEST-syntax-literals: strings, codes and number forms parse', async () => {
@@ -85,7 +103,7 @@ test('TEST-syntax-literals: strings, codes and number forms parse', async () => 
     assert.equal(node.type, type, source);
     assert.equal(node.text, source);
   }
-  await certifyNodeTypes('TEST-syntax-literals', 'parses_examples', 'SYM-proof-parses-examples', parsesExamples);
+  await certifySyntaxForms('TEST-syntax-literals');
 });
 
 test('TEST-syntax-lexical: Unicode names, multi-line quotes, comments and #! parse', async () => {
@@ -107,7 +125,7 @@ test('TEST-syntax-lexical: Unicode names, multi-line quotes, comments and #! par
   assert.equal(quoted.text, "'multi\nline'");
   assert.equal(variable.type, 'variable');
   assert.equal(variable.text, 'Ünïcode');
-  await certifyNodeTypes('TEST-syntax-lexical', 'parses_examples', 'SYM-proof-parses-examples', parsesExamples);
+  await certifySyntaxForms('TEST-syntax-lexical');
 });
 
 test('TEST-syntax-tree-shape: top-level terms are clauses, directives or queries', async () => {
@@ -209,8 +227,9 @@ test('TEST-syntax-unknown-prefix-postfix: an unknown prefix or postfix operator 
     ['p :- fy q.', true],
     ['r :- s.', false],
   ]);
-  // Rule certificate: Kibi calls recoversFromUnknownOperator on prefix and
-  // postfix samples and checks each error stays inside its own clause.
+  // Rule certificate: Kibi calls errorStaysInClause and recoversAtNextClause
+  // on prefix and postfix samples: the error stays inside its own clause,
+  // which still ends at its `.`, and the next clause parses.
   const certificate = await ruleCertificate({
     testId: 'TEST-syntax-unknown-prefix-postfix',
     domains: {
@@ -219,10 +238,37 @@ test('TEST-syntax-unknown-prefix-postfix: an unknown prefix or postfix operator 
       },
     },
     predicates: {
-      recovers_from_unknown_operator: {
-        symbolId: 'SYM-proof-recovers-from-unknown-operator',
+      error_stays_in_clause: {
+        symbolId: 'SYM-proof-error-stays-in-clause',
         argTypes: ['operator_position'],
-        decide: recoversFromUnknownOperator,
+        decide: errorStaysInClause,
+      },
+      recovers_at_next_clause: {
+        symbolId: 'SYM-proof-recovers-at-next-clause',
+        argTypes: ['operator_position'],
+        decide: recoversAtNextClause,
+      },
+    },
+  });
+  assert.deepEqual(failedCalls(certificate), []);
+  writeCodeCertificate(certificate);
+});
+
+test('TEST-syntax-clause-fields: a fact has a head; a rule has head, neck and body', async () => {
+  const [fact, rule] = parseClean('fact(a).\nmax(X, Y, X) :- X >= Y, !.').namedChildren;
+  assert.equal(fact.childForFieldName('head').text, 'fact(a)');
+  assert.equal(fact.childForFieldName('neck'), null);
+  assert.equal(fact.childForFieldName('body'), null);
+  assert.equal(rule.childForFieldName('head').text, 'max(X, Y, X)');
+  assert.equal(rule.childForFieldName('neck').text, ':-');
+  assert.equal(rule.childForFieldName('body').text, 'X >= Y, !');
+  // Rule certificate: Kibi calls hasClauseFields on every kind of clause.
+  const certificate = await ruleCertificate({
+    testId: 'TEST-syntax-clause-fields',
+    domains: { clause_kind: { symbolId: 'SYM-proof-clause-kinds', members: CLAUSE_KINDS } },
+    predicates: {
+      has_clause_fields: {
+        symbolId: 'SYM-proof-has-clause-fields', argTypes: ['clause_kind'], decide: hasClauseFields,
       },
     },
   });

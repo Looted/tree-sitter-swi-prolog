@@ -13,10 +13,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8c912c3dcfaf
-  - type: specified_by
-    from: REQ-AUTO-8BC043C7CC9A9876
-    to: SCEN-operators-default-table
-    created_at: 2026-10-30T23:25:17.802Z
+  - type: supersedes
+    from: REQ-syntax-special-float
+    to: REQ-AUTO-2A03F61D571A151C
+    created_at: 2026-12-31T20:47:15.925Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-bab4c868d567
+    id: rel-8b39cbe26b11
+  - type: constrains
+    from: REQ-syntax-special-float
+    to: FACT-SUBJECT-74620ED0F897CECA
+    created_at: 2026-12-31T20:47:15.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09d68d798c72
+  - type: specified_by
+    from: REQ-syntax-special-float
+    to: SCEN-syntax-literals
+    created_at: 2026-12-31T20:47:15.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30610d545557
+  - type: requires_property
+    from: REQ-syntax-special-float
+    to: FACT-PROP-28C39B472E014FF7
+    created_at: 2026-12-31T20:47:46.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f74fa068cd2

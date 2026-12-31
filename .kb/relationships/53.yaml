@@ -1,0 +1,29 @@
+relationships:
+  - id: rel-c0c0fc85efda
+    type: supersedes
+    from: REQ-syntax-wasm-forms
+    to: REQ-AUTO-CB9109F985E0A1B9
+    created_at: "2026-12-31T20:50:57.820Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: constrains
+    from: REQ-syntax-wasm-forms
+    to: FACT-SUBJECT-syntax-library-wasm
+    created_at: 2026-12-31T20:50:57.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e750108a4524
+  - type: specified_by
+    from: REQ-syntax-wasm-forms
+    to: SCEN-operators-library-tables
+    created_at: 2026-12-31T20:50:57.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96527b3d3366
+  - type: requires_property
+    from: REQ-syntax-wasm-forms
+    to: FACT-PROP-F2DA726BBF020C49
+    created_at: 2026-12-31T20:51:28.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d86b3f51542

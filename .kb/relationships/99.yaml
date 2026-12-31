@@ -8,8 +8,36 @@ relationships:
     source: mcp://kibi/upsert
   - type: validates
     from: TEST-operators-library-tables
-    to: REQ-AUTO-CB9109F985E0A1B9
-    created_at: 2026-10-30T23:25:32.075Z
+    to: REQ-operators-clpfd
+    created_at: 2026-12-31T20:50:29.581Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-a0fca16f0f1b
+    id: rel-79c6e8d84440
+  - type: validates
+    from: TEST-operators-library-tables
+    to: REQ-operators-chr
+    created_at: 2026-12-31T20:50:48.393Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b927110e0beb
+  - type: validates
+    from: TEST-operators-library-tables
+    to: REQ-operators-rdf-db
+    created_at: 2026-12-31T20:50:56.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c93e1ae0a83
+  - type: validates
+    from: TEST-operators-library-tables
+    to: REQ-syntax-wasm-forms
+    created_at: 2026-12-31T20:51:02.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8b294bff201
+  - type: validates
+    from: TEST-operators-library-tables
+    to: REQ-operators-library-declarations
+    created_at: 2026-12-31T20:51:11.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8879f6c2bba4
