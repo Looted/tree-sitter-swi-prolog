@@ -21,4 +21,4 @@ origin:
 id: FACT-SUBJECT-C75DF47D46F826BC
 type: fact
 ---
-Subject operators.parser, shared by the requirements bootstrap planned from readme:README.md#L10, readme:README.md#L9. Each of them links to this fact through constrains.
+The operators the parser reads from its fixed operator table (`grammar/operators.js`): the default SWI-Prolog operators and the ones from common libraries (clpfd, chr, semweb/rdf_db, wasm) and declarations (rdf_meta, persistent, record, html_meta). Operators a program declares with `op/3` are not in the table; they are the subjects `operators.unknown_infix` and `operators.unknown_prefix_postfix`.

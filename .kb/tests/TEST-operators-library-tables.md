@@ -30,15 +30,15 @@ id: TEST-operators-library-tables
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-654b6bb66ce5edbcce2e96e2
+    receipt_id: PR-0162a37ff2cf1ac62139bb02
     test_id: TEST-operators-library-tables
     scope: end_to_end
     outcome: passed
-    code_snapshot: 6fb4e432d6bfdfe8d4568c34987a8a51bd3028f6821caa4c3714eab1ec2b7f29
+    code_snapshot: cda56f4baebac1fe4c7a7013505789529b76a88025b2529af9c8ce8d8d505d5c
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-25T01:20:52.669Z'
-    finished_at: '2026-12-25T01:21:03.563Z'
-    artifact_digest: 3264845fe54d80d468ca6ca36f71aafb51fd5cac4bd778648374d516578bd297
+    started_at: '2026-12-31T19:31:12.430Z'
+    finished_at: '2026-12-31T19:31:19.379Z'
+    artifact_digest: 9a256b46488b1fa9785a761085696bdaf66667bd4fd56de1bbc1262f670ef10d
     contract_hash: 7a00acd7affcbf45fc64d38a63e2790260f6f068fcd35aba4386338b31a8b54b
     binding_hash: 4ba624a38e0a243106dfbb2f53170d2be06b25c57eef4a474c66ccb18c975e64
     fingerprint: 5e36c169c4dcd40c8030b4b7152b70fbf1f5aa3356358e30860edba66429bfd0

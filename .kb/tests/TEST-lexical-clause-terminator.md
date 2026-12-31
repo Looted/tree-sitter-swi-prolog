@@ -32,15 +32,15 @@ id: TEST-lexical-clause-terminator
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-8ec8ecfd669f7edee74c79aa
+    receipt_id: PR-c0b060ac6fa5e98c0d78eee3
     test_id: TEST-lexical-clause-terminator
     scope: end_to_end
     outcome: passed
-    code_snapshot: 6fb4e432d6bfdfe8d4568c34987a8a51bd3028f6821caa4c3714eab1ec2b7f29
+    code_snapshot: cda56f4baebac1fe4c7a7013505789529b76a88025b2529af9c8ce8d8d505d5c
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-25T01:20:52.669Z'
-    finished_at: '2026-12-25T01:21:03.563Z'
-    artifact_digest: 3264845fe54d80d468ca6ca36f71aafb51fd5cac4bd778648374d516578bd297
+    started_at: '2026-12-31T19:31:12.430Z'
+    finished_at: '2026-12-31T19:31:19.379Z'
+    artifact_digest: 9a256b46488b1fa9785a761085696bdaf66667bd4fd56de1bbc1262f670ef10d
     contract_hash: 9595e1f0481f7b464bcc00832045f83e161c6ab6bac3008f93f2fd72cf724d29
     binding_hash: ab2c97b67b4d9baada125ad5d6dc8bd1496324afa847f4422e496967c0e15b3d
     fingerprint: 1345857c571ee063a4184eaa4f8b796452205204e6f24c47fe96f9f7988673b0

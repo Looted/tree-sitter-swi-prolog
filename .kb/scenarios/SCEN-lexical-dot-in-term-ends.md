@@ -10,4 +10,4 @@ type: scenario
 ---
 Given a parser where a `.` followed by one character that is not layout or `%` (such as the `b` of `a.b`) ends the clause, when the test checks every character, then it fails and names that character.
 
-The expected behavior comes from the README line this requirement cites.
+This is the rejection check of TEST-lexical-dot-in-term: it shows that the test would catch a parser that breaks the rule. The broken parser is the assumed fact FACT-ASSUME-DOT-ENDS-ONE-OTHER.

@@ -1,7 +1,7 @@
 ---
 title: Queries Locals Scm
 status: active
-text_ref: readme:README.md#L45
+text_ref: readme:README.md#L46
 tags:
   - strict-modeling
   - confidence:0.90

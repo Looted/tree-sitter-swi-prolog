@@ -1,7 +1,7 @@
 ---
 title: Release Tags And Releases
 status: active
-text_ref: readme:README.md#L77
+text_ref: readme:README.md#L81
 tags:
   - strict-modeling
   - confidence:0.90
@@ -20,5 +20,4 @@ origin:
 id: FACT-SUBJECT-81EA1595EF556825
 type: fact
 ---
-
-The project rule that git tags and GitHub releases are never made manually; only the Release workflow creates them. See also the Release Github subject (`release.github`).
+Git tags and GitHub releases made by hand. Subject of the closed requirement REQ-AUTO-53A457EEBD3E6B24 ("Tags and releases must not be created by hand"), which the repository cannot prove: only a GitHub tag ruleset stops a person. It was replaced on 2026-11-02 by REQ-AUTO-65EF0234A0D677D8, whose subject is `release.github` (the Release workflow creates the tag and release).
