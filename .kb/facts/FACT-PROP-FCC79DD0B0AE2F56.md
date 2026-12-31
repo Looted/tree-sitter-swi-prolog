@@ -1,7 +1,7 @@
 ---
 title: Be Created By Hand forbidden
 status: active
-text_ref: readme:README.md#L77
+text_ref: readme:README.md#L81
 tags:
   - strict-modeling
   - confidence:0.90
@@ -25,3 +25,4 @@ origin:
 id: FACT-PROP-FCC79DD0B0AE2F56
 type: fact
 ---
+Belongs to the closed requirement REQ-AUTO-53A457EEBD3E6B24, replaced by REQ-AUTO-65EF0234A0D677D8 on 2026-11-02. It is not proved: the repository cannot show that nobody creates a tag by hand.

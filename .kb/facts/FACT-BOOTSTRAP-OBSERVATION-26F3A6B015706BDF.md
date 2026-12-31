@@ -2,7 +2,7 @@
 title: The parser does not lower operator priorities in argument positions the way SWI-Prolog does, so foo(:- a) and foo(a|b) are errors.
 status: active
 fact_kind: observation
-text_ref: readme:README.md#L37
+text_ref: readme:README.md#L38
 tags:
   - bootstrap
   - knowledge-source:readme
